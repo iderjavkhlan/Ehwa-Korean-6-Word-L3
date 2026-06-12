@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>이화한국어 6급 어휘 — 제3과</title>
+<meta name="theme-color" content="#2563eb">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="6급 어휘">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f4f8;--surf:#ffffff;--surf2:#f8fafc;--surf3:#edf2f7;
+  --brd:#d1dbe8;--brd2:#a0b4cc;
+  --acc:#2563eb;--acc2:#059669;--acc3:#dc2626;--acc4:#d97706;--acc5:#7c3aed;
+  --txt:#1e293b;--muted:#64748b;--muted2:#94a3b8;
+  --r:14px;--r2:10px;
+  --shadow:0 2px 8px rgba(0,0,0,0.08);--shadow2:0 4px 16px rgba(0,0,0,0.12);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font-family:'Noto Sans KR',sans-serif;min-height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--surf);border-bottom:1px solid var(--brd);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:var(--shadow)}
+.logo{font-size:14px;font-weight:700;color:var(--acc)}
+.logo span{color:var(--muted);font-size:11px;font-weight:400;display:block;margin-top:1px}
+.prog-wrap{display:flex;align-items:center;gap:8px}
+.prog-txt{font-size:11px;color:var(--muted);white-space:nowrap}
+.pbar{width:72px;height:3px;background:var(--brd);border-radius:2px;overflow:hidden}
+.pfill{height:100%;background:var(--acc);border-radius:2px;transition:width .4s}
+.tabs{background:var(--surf);border-bottom:1px solid var(--brd);display:flex;overflow-x:auto;scrollbar-width:none;padding:0 8px}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex-shrink:0;padding:12px 14px;font-size:12px;font-weight:500;color:var(--muted);border:none;background:transparent;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap;font-family:inherit}
+.tab.on{color:var(--acc);border-bottom-color:var(--acc);font-weight:700}
+.stats{display:flex;background:var(--surf);border-bottom:1px solid var(--brd)}
+.st{flex:1;text-align:center;padding:9px 4px;border-right:1px solid var(--brd)}
+.st:last-child{border:none}
+.sn{font-size:17px;font-weight:700}
+.sl{font-size:10px;color:var(--muted);margin-top:1px}
+.main{flex:1;padding:16px;display:flex;flex-direction:column;align-items:center}
+/* FLASHCARD */
+#pg-card{width:100%;max-width:460px}
+.fc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.fc-cnt-wrap{display:flex;align-items:center;gap:6px}
+#fc-num-input{width:54px;padding:5px 8px;font-size:13px;font-weight:600;border:1.5px solid var(--brd);border-radius:8px;background:var(--surf2);color:var(--acc);font-family:inherit;text-align:center;outline:none;-moz-appearance:textfield;box-shadow:var(--shadow)}
+#fc-num-input::-webkit-outer-spin-button,#fc-num-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+#fc-num-input:focus{border-color:var(--acc)}
+.fc-cnt{font-size:12px;color:var(--muted)}
+.fc-filters{display:flex;gap:5px;flex-wrap:wrap}
+.fc-set{font-size:11px;padding:5px 12px;border-radius:14px;border:1.5px solid var(--brd);background:var(--surf);color:var(--muted);font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.fc-set.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.fc-search-wrap{position:relative;width:100%;margin-bottom:14px}
+.fc-search{width:100%;padding:10px 36px 10px 14px;font-size:14px;border:1.5px solid var(--brd);border-radius:var(--r2);background:var(--surf);color:var(--txt);font-family:inherit;outline:none;box-shadow:var(--shadow)}
+.fc-search:focus{border-color:var(--acc)}
+.fc-search-clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:none;background:transparent;color:var(--muted2);font-size:18px;cursor:pointer;line-height:1;padding:2px 6px;display:none}
+.fc-search-clear.on{display:block}
+.fc-empty-msg{text-align:center;padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.fc-empty-ico{font-size:48px}
+.fc-empty-txt{font-size:16px;font-weight:600;color:var(--muted)}
+.fc-empty-sub{font-size:12px;color:var(--muted2)}
+.scene{width:100%;perspective:1200px;margin-bottom:16px}
+.card{width:100%;min-height:320px;position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1);cursor:pointer;border-radius:var(--r)}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 20px;border:1.5px solid var(--brd);box-shadow:var(--shadow2)}
+.front{background:linear-gradient(145deg,#ffffff,#f0f6ff);border-color:#bdd4f0}
+.back{background:linear-gradient(145deg,#f0fdf8,#e8f5f0);border-color:#a0dcc8;transform:rotateY(180deg)}
+.fc-hint{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:14px;font-weight:600}
+.fc-word{font-family:'Noto Serif KR',serif;font-size:34px;font-weight:600;color:var(--acc);text-align:center;line-height:1.3;margin-bottom:6px}
+.fc-pos{font-size:12px;color:var(--muted);margin-bottom:4px}
+.fc-tap{font-size:11px;color:var(--muted2);margin-top:18px}
+.bk-mong{font-size:19px;font-weight:700;color:var(--acc2);text-align:center;margin-bottom:10px;line-height:1.4}
+.bk-hanja{font-size:12px;color:var(--muted);margin-bottom:8px;text-align:left;line-height:2;padding:8px 12px;background:var(--surf3);border-radius:8px;width:100%;border:1px solid var(--brd)}
+.bk-kdef{font-size:12px;color:var(--acc);text-align:center;margin-bottom:8px;font-weight:500}
+.bk-ex{font-size:12px;color:var(--muted);text-align:left;line-height:1.0;border-top:1px solid var(--brd);padding-top:10px;margin-top:6px;width:100%;display:flex;flex-direction:column;gap:8px}
+.ex-sent-item{display:flex;gap:7px;align-items:flex-start;font-style:italic;line-height:1.65}
+.ex-sent-num{font-size:10px;font-weight:700;color:var(--acc4);flex-shrink:0;margin-top:3px;letter-spacing:.03em}
+.ex-sent-txt{font-size:12px;color:var(--muted);line-height:1.65}
+.ex-sent-txt .hl{color:var(--acc);font-weight:700;font-style:normal;background:rgba(37,99,235,0.08);padding:1px 3px;border-radius:3px}
+.fc-btns{display:flex;gap:10px;width:100%;justify-content:center;margin-bottom:12px}
+.ab{flex:1;max-width:130px;padding:12px;border-radius:var(--r2);border:none;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:all .15s;box-shadow:var(--shadow)}
+.ab:active{transform:scale(.96)}
+.ab sub{font-size:10px;opacity:.7;font-weight:400}
+.a-no{background:#fef2f2;color:var(--acc3);border:1.5px solid #fca5a5}
+.a-sk{background:var(--surf2);color:var(--muted);border:1.5px solid var(--brd);max-width:72px}
+.a-ok{background:#f0fdf4;color:var(--acc2);border:1.5px solid #86efac}
+.fc-nav{display:flex;gap:8px;justify-content:center}
+.nb{padding:8px 18px;border-radius:8px;border:1.5px solid var(--brd);background:var(--surf);color:var(--txt);font-size:12px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500;box-shadow:var(--shadow)}
+.nb:hover{background:var(--surf3);border-color:var(--brd2)}
+.nb:disabled{opacity:.35;cursor:default}
+/* MC QUIZ */
+#pg-quiz{width:100%;max-width:460px}
+.qpbar{width:100%;height:4px;background:var(--brd);border-radius:2px;margin-bottom:14px;overflow:hidden}
+.qpfill{height:100%;background:var(--acc5);border-radius:2px;transition:width .3s}
+.qbox{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);padding:20px;margin-bottom:12px;text-align:center;box-shadow:var(--shadow)}
+.qlbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px;font-weight:600}
+.qword{font-family:'Noto Serif KR',serif;font-size:26px;font-weight:600;color:var(--acc);margin-bottom:4px;line-height:1.35}
+.qpos{font-size:12px;color:var(--muted)}
+.qopts{display:flex;flex-direction:column;gap:8px}
+.qopt{padding:13px 16px;border-radius:var(--r2);border:1.5px solid var(--brd);background:var(--surf);color:var(--txt);font-size:13px;font-family:inherit;cursor:pointer;text-align:left;transition:all .15s;line-height:1.4;box-shadow:var(--shadow)}
+.qopt:hover:not(:disabled){border-color:var(--acc);background:#eff6ff}
+.qopt.ok{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2);font-weight:600}
+.qopt.no{background:#fef2f2;border-color:var(--acc3);color:var(--acc3)}
+.qopt:disabled{cursor:default}
+.qexpl{margin-top:10px;padding:12px;background:var(--surf2);border-radius:10px;font-size:11px;color:var(--muted);line-height:1.7;display:none;border:1px solid var(--brd)}
+.qexpl.on{display:block}
+.qnext{margin-top:12px;width:100%;padding:12px;border-radius:var(--r2);background:var(--acc);border:none;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:none;box-shadow:var(--shadow)}
+.qnext.on{display:block}
+/* FILL QUIZ */
+#pg-fill{width:100%;max-width:520px}
+.fill-prow{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fill-ptxt{font-size:12px;color:var(--muted)}
+.fill-score{font-size:12px;color:var(--acc2);font-weight:700}
+.fill-q{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);padding:18px;margin-bottom:12px;box-shadow:var(--shadow)}
+.fill-meta{display:flex;align-items:center;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fill-pos{font-size:11px;color:var(--acc);padding:3px 9px;border-radius:10px;border:1.5px solid #bdd4f0;background:#eff6ff;font-weight:600}
+.fill-cat-badge{font-size:11px;color:var(--acc4);padding:3px 9px;border-radius:10px;border:1.5px solid #fde68a;background:#fffbeb;font-weight:500}
+.fill-num{font-size:11px;color:var(--muted);margin-left:auto}
+.fill-sent{font-size:14px;line-height:2;color:var(--txt);margin-bottom:14px;word-break:keep-all}
+.fill-sent .blank{display:inline-block;min-width:70px;padding:2px 10px;border-bottom:2.5px solid var(--acc);color:var(--acc);font-weight:700;border-radius:4px 4px 0 0;transition:all .2s}
+.fill-sent .blank.rev{border-color:var(--acc2);color:var(--acc2);background:#f0fdf4}
+.fill-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.fill-ch{padding:10px 12px;border-radius:var(--r2);border:1.5px solid var(--brd);background:var(--surf2);color:var(--txt);font-size:12px;font-family:inherit;cursor:pointer;text-align:center;transition:all .15s;line-height:1.4;font-weight:500}
+.fill-ch:hover:not(:disabled){border-color:var(--acc);background:#eff6ff}
+.fill-ch.ok{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2);font-weight:700}
+.fill-ch.no{background:#fef2f2;border-color:var(--acc3);color:var(--acc3)}
+.fill-ch:disabled{cursor:default}
+.fill-hint{font-size:11px;color:var(--muted);padding:9px 12px;background:var(--surf2);border-radius:8px;margin-bottom:8px;line-height:1.65;display:none;border:1px solid var(--brd)}
+.fill-hint.on{display:block}
+.fill-nav{display:flex;gap:8px}
+.btn-hint{flex:1;padding:11px;border-radius:var(--r2);background:var(--surf2);color:var(--muted);border:1.5px solid var(--brd);font-size:12px;font-family:inherit;cursor:pointer;font-weight:500}
+.btn-hint:hover{background:var(--surf3)}
+.btn-fnext{flex:1;padding:11px;border-radius:var(--r2);background:var(--acc);color:#fff;border:none;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer;display:none;box-shadow:var(--shadow)}
+.btn-fnext.on{display:block}
+.fill-restart{width:100%;padding:12px;border-radius:var(--r2);background:var(--surf2);color:var(--txt);border:1.5px solid var(--brd);font-size:13px;font-family:inherit;cursor:pointer;margin-top:10px;display:none;font-weight:500}
+.fill-restart.on{display:block}
+/* LIST */
+#pg-list{width:100%;max-width:520px}
+.srch{width:100%;padding:10px 14px;font-size:14px;border:1.5px solid var(--brd);border-radius:var(--r2);background:var(--surf);color:var(--txt);font-family:inherit;margin-bottom:10px;outline:none;box-shadow:var(--shadow)}
+.srch:focus{border-color:var(--acc)}
+.frow{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.fb{padding:5px 12px;border-radius:14px;border:1.5px solid var(--brd);background:var(--surf);color:var(--muted);font-size:11px;font-family:inherit;cursor:pointer;transition:all .15s;font-weight:500}
+.fb.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700}
+.wlist{display:flex;flex-direction:column;gap:7px}
+.wi{background:var(--surf);border:1.5px solid var(--brd);border-radius:var(--r);overflow:hidden;transition:all .15s;box-shadow:var(--shadow)}
+.wi:hover{border-color:var(--brd2)}
+.wi.known{border-left:4px solid var(--acc2)}
+.wi.unknown{border-left:4px solid var(--acc3)}
+.wi-head{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;cursor:pointer}
+.wi-wc{min-width:90px;flex-shrink:0}
+.wi-word{font-family:'Noto Serif KR',serif;font-size:15px;font-weight:600;color:var(--acc);line-height:1.35}
+.wi-pos{font-size:10px;color:var(--muted);margin-top:2px;font-weight:500}
+.wi-ic{flex:1}
+.wi-mong{font-size:13px;color:var(--acc2);font-weight:600;line-height:1.4}
+.wi-kdef{font-size:11px;color:var(--muted);margin-top:2px}
+.wi-st{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--brd);display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:2px;cursor:pointer;transition:all .15s;font-weight:700}
+.wi-st.known{background:#f0fdf4;border-color:var(--acc2);color:var(--acc2)}
+.wi-st.unknown{background:#fef2f2;border-color:var(--acc3);color:var(--acc3)}
+.wi-body{display:none;padding:0 14px 14px}
+.wi.open .wi-body{display:block}
+.wi-hanja{font-size:12px;color:var(--muted);margin-bottom:10px;line-height:2;padding:9px 12px;background:var(--surf2);border-radius:8px;border:1px solid var(--brd)}
+.ex-list{display:flex;flex-direction:column;gap:7px}
+.ex-item{background:var(--surf2);border-radius:8px;padding:10px 12px;border-left:3px solid var(--acc4)}
+.ex-num{font-size:10px;color:var(--acc4);font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.ex-sent{font-size:12px;color:var(--txt);line-height:1.7}
+/* DONE */
+.done{display:none;flex-direction:column;align-items:center;padding:40px 20px;text-align:center;gap:14px;width:100%}
+.done.on{display:flex}
+.done-ico{font-size:60px}
+.done-t{font-size:22px;font-weight:700;color:var(--acc2)}
+.done-s{font-size:13px;color:var(--muted);line-height:1.6;max-width:320px}
+.done-btn{padding:12px 32px;border-radius:var(--r2);background:var(--acc);border:none;color:#fff;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div><div class="logo">이화한국어 6급 제3과<span>89 үг · 267 жишээ өгүүлбэр · 6급 어휘</span></div></div>
+  <div class="prog-wrap">
+    <button id="installBtn" onclick="doInstall()" style="display:none;align-items:center;gap:3px;font-size:11px;font-weight:700;color:#fff;background:var(--acc);border:none;border-radius:12px;padding:5px 10px;cursor:pointer;font-family:inherit">⬇ Суулгах</button>
+    <span class="prog-txt" id="prog-txt">0/89</span><div class="pbar"><div class="pfill" id="pfill" style="width:0%"></div></div>
+  </div>
+</div>
+<div class="tabs">
+  <button class="tab on" onclick="goTab('card',this)">🃏 Карт</button>
+  <button class="tab" onclick="goTab('quiz',this)">📝 MC тест</button>
+  <button class="tab" onclick="goTab('fill',this)">✍️ TOPIK тест</button>
+  <button class="tab" onclick="goTab('list',this)">📋 Жагсаалт</button>
+</div>
+<div class="stats">
+  <div class="st"><div class="sn" style="color:var(--acc)" id="s-all">89</div><div class="sl">Нийт</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc2)" id="s-kn">0</div><div class="sl">Мэдэх</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc3)" id="s-uk">0</div><div class="sl">Мэдэхгүй</div></div>
+  <div class="st"><div class="sn" style="color:var(--acc4)" id="s-pct">0%</div><div class="sl">Явц</div></div>
+</div>
+<div class="main">
+<!-- CARD -->
+<div id="pg-card">
+  <div class="fc-top">
+    <div class="fc-cnt-wrap">
+      <input type="number" id="fc-num-input" min="1" placeholder="1" oninput="jumpToCard(this.value)">
+      <span class="fc-cnt" id="fc-cnt">/ 89</span>
+    </div>
+    <div class="fc-filters">
+      <button class="fc-set on" onclick="setDeck('all',this)">Бүгд</button>
+      <button class="fc-set" onclick="setDeck('s1',this)">어휘 ①</button>
+      <button class="fc-set" onclick="setDeck('s2',this)">어휘 ②</button>
+      <button class="fc-set" onclick="setDeck('uk',this)">Мэдэхгүй</button>
+    </div>
+  </div>
+  <div class="fc-search-wrap">
+    <input class="fc-search" type="text" id="fc-search" placeholder="🔍 Карт дотроос үг хайх... (예: 발효, 국보, аялал...)" oninput="fcSearch(this.value)">
+    <button class="fc-search-clear" id="fc-search-clear" onclick="clearFcSearch()">✕</button>
+  </div>
+  <div id="fc-empty" class="fc-empty-msg" style="display:none">
+    <div class="fc-empty-ico">📭</div>
+    <div class="fc-empty-txt" id="fc-empty-txt">Үг олдсонгүй</div>
+    <div class="fc-empty-sub">Шүүлтүүр эсвэл хайлтаа өөрчилнө үү</div>
+  </div>
+  <div class="scene"><div class="card" id="fc-card" onclick="flipCard()">
+    <div class="face front"><div class="fc-hint">Солонгос үг</div><div class="fc-word" id="fc-w"></div><div class="fc-pos" id="fc-p"></div><div class="fc-tap">👆 дарж орчуулга харах</div></div>
+    <div class="face back"><div class="fc-hint">Орчуулга</div><div class="bk-mong" id="bk-m"></div><div class="bk-hanja" id="bk-h"></div><div class="bk-kdef" id="bk-k"></div><div class="bk-ex" id="bk-e"></div></div>
+  </div></div>
+  <div class="fc-btns" id="fc-btns" style="display:none">
+    <button class="ab a-no" onclick="markFC(false)">✗<sub>Мэдэхгүй</sub></button>
+    <button class="ab a-sk" onclick="nextFC()">→<sub>Алгасах</sub></button>
+    <button class="ab a-ok" onclick="markFC(true)">✓<sub>Мэдэх</sub></button>
+  </div>
+  <div class="fc-nav" id="fc-nav">
+    <button class="nb" id="fc-prev" onclick="prevFC()">‹ Өмнөх</button>
+    <button class="nb" onclick="shuffleFC()">⇄ Холих</button>
+    <button class="nb" id="fc-next" onclick="nextFC()">Дараах ›</button>
+  </div>
+  <div class="done" id="fc-done"><div class="done-ico">🎉</div><div class="done-t">Дууслаа!</div><div class="done-s" id="fc-done-s"></div><button class="done-btn" onclick="restartFC()">Дахин эхлэх</button></div>
+</div>
+<!-- MC QUIZ -->
+<div id="pg-quiz" class="hidden">
+  <div class="qpbar"><div class="qpfill" id="qpf" style="width:0%"></div></div>
+  <div class="qbox" id="qbox"><div class="qlbl">Монгол орчуулгыг сонго</div><div class="qword" id="q-w"></div><div class="qpos" id="q-p"></div></div>
+  <div class="qopts" id="q-opts"></div>
+  <div class="qexpl" id="q-expl"></div>
+  <button class="qnext" id="q-next" onclick="qNext()">Дараах →</button>
+  <div class="done" id="q-done"><div class="done-ico">🏆</div><div class="done-t">MC тест дууслаа!</div><div class="done-s" id="q-done-s"></div><button class="done-btn" onclick="startQ()">Дахин тест өгөх</button></div>
+</div>
+<!-- FILL QUIZ -->
+<div id="pg-fill" class="hidden">
+  <div class="fill-prow"><span class="fill-ptxt" id="fill-ptxt">1 / 30</span><span class="fill-score" id="fill-sc">✓ 0 / 0</span></div>
+  <div class="fill-q" id="fill-q">
+    <div class="fill-meta" id="fill-meta"></div>
+    <div class="fill-sent" id="fill-sent"></div>
+    <div class="fill-choices" id="fill-ch"></div>
+    <div class="fill-hint" id="fill-hint"></div>
+    <div class="fill-nav">
+      <button class="btn-hint" onclick="showHint()">💡 Тайлбар харах</button>
+      <button class="btn-fnext" id="fill-next" onclick="nextFill()" style="display:none">Дараах →</button>
+    </div>
+  </div>
+  <button class="fill-restart" id="fill-restart" onclick="startFill()">🔄 Дахин эхлэх</button>
+  <div class="done" id="fill-done"><div class="done-ico">🌟</div><div class="done-t">TOPIK тест дууслаа!</div><div class="done-s" id="fill-done-s"></div><button class="done-btn" onclick="startFill()">Дахин тест өгөх</button></div>
+</div>
+<!-- LIST -->
+<div id="pg-list" class="hidden">
+  <input class="srch" type="text" placeholder="Үг хайх... (예: 발효, 국보, аялал...)" oninput="onSrch(this.value)">
+  <div class="frow">
+    <button class="fb on" onclick="listFilt('all',this)">Бүгд (89)</button>
+    <button class="fb" onclick="listFilt('known',this)">Мэдэх</button>
+    <button class="fb" onclick="listFilt('unknown',this)">Мэдэхгүй</button>
+    <button class="fb" onclick="listFilt('new',this)">Шинэ</button>
+    <button class="fb" onclick="listFilt('s1',this)">어휘 ①</button>
+    <button class="fb" onclick="listFilt('s2',this)">어휘 ②</button>
+  </div>
+  <div class="wlist" id="wlist"></div>
+  <button onclick="resetProgress()" style="width:100%;margin-top:16px;padding:11px;border-radius:var(--r2);background:var(--surf2);color:var(--acc3);border:1.5px solid #fca5a5;font-size:12px;font-family:inherit;font-weight:600;cursor:pointer">🗑 Бүх дэвшлийг цэвэрлэх</button>
+</div>
+</div>
+<script>
+const VOCAB=[{"word": "안배", "pos": "(명사)", "hanja": "按(누를 안)=зохицуулах\n排(밀칠 배)=байрлуулах", "mongolian": "зохистой хуваарилалт, төлөвлөлт", "korean_def": "알맞게 잘 배치하거나 처리함", "example": "시간 안배를 잘해야 시험에서 좋은 결과를 얻을 수 있다.", "set": 3}, {"word": "확충하다", "pos": "(동사)", "hanja": "擴(넓힐 확)=өргөтгөх\n充(채울 충)=дүүргэх", "mongolian": "өргөтгөх, нэмэгдүүлэх, баяжуулах", "korean_def": "늘리고 넓혀 충실하게 하다", "example": "정부는 복지 예산을 확충하기로 결정했다.", "set": 3}, {"word": "악용되다", "pos": "(동사)", "hanja": "惡(악할 악)=муу\n用(쓸 용)=хэрэглэх", "mongolian": "буруугаар ашиглагдах", "korean_def": "나쁘게 이용되다", "example": "개인 정보가 범죄에 악용되지 않도록 주의해야 한다.", "set": 3}, {"word": "조성하다", "pos": "(동사)", "hanja": "造(지을 조)=бүтээх\n成(이룰 성)=бий болгох", "mongolian": "бий болгох, бүрдүүлэх, бүтээх", "korean_def": "무엇을 만들어 이루다", "example": "시에서는 시민을 위한 공원을 새로 조성했다.", "set": 3}, {"word": "맵시", "pos": "(명사)", "hanja": "고유어", "mongolian": "гоё дүр, гоо үзэмж, дэгжин байдал", "korean_def": "모양새가 아름답고 보기 좋은 모습", "example": "그녀는 한복을 맵시 있게 차려입고 행사에 참석했다.", "set": 3}, {"word": "즐비하다", "pos": "(형용사)", "hanja": "櫛(빗 즐)=сам\n比(견줄 비)=зэрэгцэх", "mongolian": "нягт эрэгнэн зэрэгцэх, олноороо жагсах", "korean_def": "빽빽하게 늘어서 있다", "example": "거리에는 음식점이 즐비하여 무엇을 먹을지 고르기 어려웠다.", "set": 3}, {"word": "덤", "pos": "(명사)", "hanja": "고유어", "mongolian": "нэмэлт, дагалдан өгөх зүйл, бэлэг", "korean_def": "물건을 살 때 더 주는 것", "example": "과일을 많이 샀더니 주인이 덤으로 몇 개를 더 주었다.", "set": 3}, {"word": "회전식", "pos": "(명사)", "hanja": "回(돌 회)=эргэх\n轉(구를 전)=эргэлдэх\n式(법 식)=хэлбэр", "mongolian": "эргэдэг хэлбэрийн", "korean_def": "빙빙 돌아가는 방식", "example": "이 식당은 회전식 초밥으로 유명하여 손님이 많다.", "set": 3}, {"word": "쏠쏠하다", "pos": "(형용사)", "hanja": "고유어", "mongolian": "гайгүй, тааруухан биш (орлого, хэмжээ)", "korean_def": "수입이나 양이 어느 정도 괜찮다", "example": "주말마다 아르바이트를 했더니 수입이 쏠쏠했다.", "set": 3}, {"word": "운치", "pos": "(명사)", "hanja": "韻(운 운)=аялгуу\n致(이를 치)=байдал, амт", "mongolian": "дур булаам уур амьсгал, гоо сайхан, амт шимт", "korean_def": "고상하고 우아한 멋", "example": "비 오는 날 한옥 카페는 운치가 있어 인기가 많다.", "set": 3}, {"word": "근현대식", "pos": "(명사)", "hanja": "近(가까울 근)=ойр\n現(나타날 현)=одоо\n代(대신할 대)=үе\n式(법 식)=хэлбэр", "mongolian": "орчин үеийн загвар", "korean_def": "근대와 현대의 양식", "example": "이 건물은 근현대식 디자인으로 지어져 독특한 느낌을 준다.", "set": 3}, {"word": "전라북도", "pos": "(명사)", "hanja": "全羅北道 — газрын нэр\n北(북녘 북)=хойд\n道(길 도)=муж", "mongolian": "Жолла-Пукдо муж (БНСУ-ын баруун өмнөд)", "korean_def": "한국 남서부의 행정 구역", "example": "전라북도는 맛있는 음식으로 유명한 지역이다.", "set": 3}, {"word": "순창", "pos": "(명사)", "hanja": "淳昌 — газрын нэр (소스/고추장으로 유명)", "mongolian": "Сунчан (шар буурцагны паст алдартай тойрог)", "korean_def": "전라북도의 한 군 (고추장으로 유명)", "example": "순창은 고추장으로 전국에 이름이 알려진 고장이다.", "set": 3}, {"word": "장독", "pos": "(명사)", "hanja": "醬(장 장)=соус\n독=сав (고유어)", "mongolian": "данх, шавар сав (соус, паст хадгалдаг)", "korean_def": "간장, 된장 등을 담아 두는 항아리", "example": "마당에 놓인 장독에서 된장이 익어 가고 있다.", "set": 3}, {"word": "찹쌀", "pos": "(명사)", "hanja": "고유어", "mongolian": "наалдамхай будаа", "korean_def": "찰기가 있는 쌀", "example": "찹쌀로 떡을 만들면 쫄깃한 식감이 난다.", "set": 3}, {"word": "메주", "pos": "(명사)", "hanja": "고유어", "mongolian": "шар буурцагны исгэсэн бөөн (соус хийдэг)", "korean_def": "된장, 간장을 만드는 콩 덩어리", "example": "메주를 띄워야 맛있는 된장을 만들 수 있다.", "set": 3}, {"word": "발효", "pos": "(명사)", "hanja": "醱(술괼 발)=исгэх\n酵(삭힐 효)=хөрөнгө", "mongolian": "исгэх, ферментаци", "korean_def": "미생물에 의해 유기물이 분해되는 작용", "example": "김치는 발효 과정을 거쳐 깊은 맛을 낸다.", "set": 3}, {"word": "차별화되다", "pos": "(동사)", "hanja": "差(다를 차)=ялгаа\n別(나눌 별)=хуваах\n化(될 화)=болох", "mongolian": "ялгарах, бусдаас онцгойрох", "korean_def": "다른 것과 구별되게 되다", "example": "독특한 디자인으로 다른 제품과 차별화되었다.", "set": 3}, {"word": "광활하다", "pos": "(형용사)", "hanja": "廣(넓을 광)=өргөн\n闊(넓을 활)=уудам", "mongolian": "уудам, өргөн уужим", "korean_def": "매우 넓고 탁 트이다", "example": "광활한 초원을 보니 가슴이 탁 트이는 기분이었다.", "set": 3}, {"word": "산란", "pos": "(명사)", "hanja": "産(낳을 산)=төрөх\n卵(알 란)=өндөг", "mongolian": "өндөглөх, түрс шахах", "korean_def": "알을 낳음", "example": "연어는 산란을 위해 강을 거슬러 올라간다.", "set": 3}, {"word": "천일염", "pos": "(명사)", "hanja": "天(하늘 천)=тэнгэр\n日(날 일)=нар\n鹽(소금 염)=давс", "mongolian": "нарны давс (далайн усыг нарлуулж хийсэн)", "korean_def": "바닷물을 햇볕에 말려 만든 소금", "example": "천일염은 미네랄이 풍부해 건강에 좋다.", "set": 3}, {"word": "염장", "pos": "(명사)", "hanja": "鹽(소금 염)=давс\n藏(감출 장)=хадгалах", "mongolian": "давслах, давсанд даршлах", "korean_def": "소금에 절여 저장함", "example": "냉장고가 없던 시절에는 염장으로 생선을 보관했다.", "set": 3}, {"word": "삼박자를 고루 갖추다", "pos": "(관용구)", "hanja": "三(석 삼)=гурав\n拍子(박자)=хэмнэл, нөхцөл", "mongolian": "гурван нөхцлийг бүрэн хангах, бүх талаар төгс байх", "korean_def": "세 가지 조건을 모두 갖추다", "example": "그 식당은 맛, 가격, 분위기의 삼박자를 고루 갖추었다.", "set": 3}, {"word": "고온다습", "pos": "(명사)", "hanja": "高(높을 고)=өндөр\n溫(따뜻할 온)=дулаан\n多(많을 다)=их\n濕(젖을 습)=чийг", "mongolian": "халуун чийглэг (цаг агаар)", "korean_def": "온도가 높고 습기가 많음", "example": "여름철 고온다습한 날씨에는 음식이 쉽게 상한다.", "set": 3}, {"word": "한랭건조", "pos": "(명사)", "hanja": "寒(찰 한)=хүйтэн\n冷(찰 랭)=хүйтэн\n乾(마를 건)=хуурай\n燥(마를 조)=хатах", "mongolian": "хүйтэн хуурай (цаг агаар)", "korean_def": "춥고 건조함", "example": "겨울에는 한랭건조한 바람이 불어 피부가 트기 쉽다.", "set": 3}, {"word": "피서지", "pos": "(명사)", "hanja": "避(피할 피)=зайлсхийх\n暑(더울 서)=халуун\n地(땅 지)=газар", "mongolian": "зуны амралтын газар (халуунаас зугтах)", "korean_def": "더위를 피해 쉬는 곳", "example": "여름이면 시원한 계곡이 인기 있는 피서지가 된다.", "set": 3}, {"word": "여윳돈", "pos": "(명사)", "hanja": "餘裕(여유)=илүүдэл\n돈=мөнгө (고유어)", "mongolian": "илүүдэл мөнгө, чөлөөтэй мөнгө", "korean_def": "쓰고 남은 여유 있는 돈", "example": "여윳돈이 생기면 조금씩 저축하는 습관을 들였다.", "set": 3}, {"word": "평수", "pos": "(명사)", "hanja": "坪(들 평)=пён (талбайн нэгж)\n數(셈 수)=тоо", "mongolian": "талбайн хэмжээ (пёнгээр илэрхийлсэн)", "korean_def": "평으로 나타낸 넓이", "example": "집을 고를 때 평수와 위치를 함께 고려했다.", "set": 3}, {"word": "한양도성", "pos": "(명사)", "hanja": "漢陽(한양)=Хан-Ян (хуучин Сөүл)\n都(도읍 도)=нийслэл\n城(재 성)=хэрэм", "mongolian": "Хан-Ян хотын хэрэм (Сөүлийн эртний цайз)", "korean_def": "조선 시대 서울을 둘러싼 성곽", "example": "한양도성을 따라 걸으면 서울 시내가 한눈에 보인다.", "set": 3}, {"word": "깃들다", "pos": "(동사)", "hanja": "고유어", "mongolian": "оршин буух, шингэх, агуулагдах", "korean_def": "어떤 곳에 머물거나 스며 있다", "example": "오래된 건물에는 옛사람들의 정성이 깃들어 있다.", "set": 3}, {"word": "도보", "pos": "(명사)", "hanja": "徒(무리 도)=явган\n步(걸음 보)=алхам", "mongolian": "явган явах", "korean_def": "걸어서 감", "example": "회사까지 도보로 십 분이면 도착할 수 있다.", "set": 3}, {"word": "열풍", "pos": "(명사)", "hanja": "熱(더울 열)=халуун\n風(바람 풍)=салхи", "mongolian": "хүчтэй чиг хандлага, моод; халуун салхи", "korean_def": "매우 뜨거운 기운이나 유행", "example": "최근 건강식에 대한 열풍이 거세게 불고 있다.", "set": 3}, {"word": "탐방로", "pos": "(명사)", "hanja": "探(찾을 탐)=хайх\n訪(찾을 방)=зочлох\n路(길 로)=зам", "mongolian": "аялах зам, судлах зам (явган)", "korean_def": "둘러보며 걷는 길", "example": "국립공원에는 다양한 탐방로가 잘 정비되어 있다.", "set": 3}, {"word": "백미", "pos": "(명사)", "hanja": "白(흰 백)=цагаан\n眉(눈썹 미)=хөмсөг (=хамгийн шилдэг)", "mongolian": "оргил цэг, хамгийн шилдэг нь", "korean_def": "여럿 중 가장 뛰어난 것", "example": "이 영화의 백미는 마지막 반전 장면이다.", "set": 3}, {"word": "꼬불꼬불", "pos": "(부사)", "hanja": "고유어", "mongolian": "мушгиа, тахир тухир", "korean_def": "이리저리 구부러진 모양", "example": "산길이 꼬불꼬불하여 운전하기가 쉽지 않았다.", "set": 3}, {"word": "국보", "pos": "(명사)", "hanja": "國(나라 국)=улс\n寶(보배 보)=эрдэнэ", "mongolian": "үндэсний эрдэнэ", "korean_def": "나라의 보물", "example": "숭례문은 대한민국 국보로 지정되어 있다.", "set": 3}, {"word": "요충지", "pos": "(명사)", "hanja": "要(요긴할 요)=чухал\n衝(찌를 충)=зангилаа\n地(땅 지)=газар", "mongolian": "стратегийн чухал газар", "korean_def": "군사적, 지리적으로 중요한 곳", "example": "이 성은 예부터 군사적 요충지였다.", "set": 3}, {"word": "인부", "pos": "(명사)", "hanja": "人(사람 인)=хүн\n夫(지아비 부)=ажилчин", "mongolian": "ажилчин, хөлсний ажилтан", "korean_def": "막일을 하는 사람", "example": "공사 현장에서 인부들이 땀 흘려 일하고 있다.", "set": 3}, {"word": "동원되다", "pos": "(동사)", "hanja": "動(움직일 동)=хөдлөх\n員(인원 원)=хүн хүч", "mongolian": "дайчлагдах, татан оролцуулагдах", "korean_def": "어떤 일에 모이거나 쓰이다", "example": "행사 준비에 많은 자원봉사자가 동원되었다.", "set": 3}, {"word": "감안하다", "pos": "(동사)", "hanja": "勘(헤아릴 감)=тооцоолох\n案(책상 안)=санал, нөхцөл", "mongolian": "харгалзан үзэх, тооцох", "korean_def": "여러 사정을 고려하다", "example": "날씨를 감안하여 일정을 하루 앞당겼다.", "set": 3}, {"word": "축성", "pos": "(명사)", "hanja": "築(쌓을 축)=барих\n城(재 성)=хэрэм", "mongolian": "цайз барих (үйл явц)", "korean_def": "성을 쌓음", "example": "축성에는 오랜 시간과 많은 인력이 필요했다.", "set": 3}, {"word": "복원", "pos": "(명사)", "hanja": "復(돌아올 복)=буцах\n元(으뜸 원)=анхны", "mongolian": "нөхөн сэргээх, сэргээлт", "korean_def": "원래 모습으로 되돌림", "example": "화재로 소실된 문화재의 복원 작업이 진행 중이다.", "set": 3}, {"word": "헐리다", "pos": "(동사)", "hanja": "고유어", "mongolian": "нурах, нураагдах", "korean_def": "건물 등이 무너뜨려지다", "example": "오래된 건물이 재개발로 인해 헐리게 되었다.", "set": 3}, {"word": "육교식", "pos": "(명사)", "hanja": "陸(뭍 육)=хуурай газар\n橋(다리 교)=гүүр\n式(법 식)=хэлбэр", "mongolian": "гүүрэн хэлбэрийн, дээгүүр гарах хэлбэр", "korean_def": "육교처럼 위로 지나가는 방식", "example": "이 구간은 육교식 통로로 안전하게 길을 건널 수 있다.", "set": 3}, {"word": "고스란히", "pos": "(부사)", "hanja": "고유어", "mongolian": "бүрэн бүтэн, хэвээрээ, бүхэлд нь", "korean_def": "그대로 온전히", "example": "옛 모습이 고스란히 남아 있는 마을을 둘러보았다.", "set": 3}, {"word": "풀풀", "pos": "(부사)", "hanja": "고유어", "mongolian": "савсан, тарж (үнэр, тоос савсах)", "korean_def": "냄새나 가루가 날리는 모양", "example": "빵집에서 고소한 냄새가 풀풀 풍겨 나왔다.", "set": 4}, {"word": "풍기다", "pos": "(동사)", "hanja": "고유어", "mongolian": "үнэртэх, ялгаруулах (үнэр, уур амьсгал)", "korean_def": "냄새나 분위기를 내다", "example": "부엌에서 맛있는 냄새가 풍기고 있었다.", "set": 4}, {"word": "사시사철", "pos": "(명사)", "hanja": "四(넉 사)=дөрөв\n時(때 시)=улирал\n사철=дөрвөн улирал", "mongolian": "дөрвөн улирлын турш, жилийн турш", "korean_def": "봄, 여름, 가을, 겨울 내내", "example": "이곳은 사시사철 관광객의 발길이 끊이지 않는다.", "set": 4}, {"word": "완주", "pos": "(명사)", "hanja": "完(완전할 완)=бүрэн\n州(고을 주)=тойрог / 完走=эцэс хүртэл гүйх", "mongolian": "Ванжу тойрог (Жолла-Пукдо); бас: эцэс хүртэл гүйж дуусгах", "korean_def": "전라북도의 한 군 / 끝까지 다 달림", "example": "완주는 전라북도에 있는 자연이 아름다운 고장이다.", "set": 4}, {"word": "축조되다", "pos": "(동사)", "hanja": "築(쌓을 축)=барих\n造(지을 조)=бүтээх", "mongolian": "босгогдох, баригдах (барилга, хэрэм)", "korean_def": "쌓아서 만들어지다", "example": "이 성은 수백 년 전에 축조된 것이다.", "set": 4}, {"word": "축조", "pos": "(명사)", "hanja": "築(쌓을 축)=барих\n造(지을 조)=бүтээх", "mongolian": "барьж босгох, барилга байгуулалт", "korean_def": "쌓아 만듦", "example": "성의 축조에는 수많은 사람이 참여했다.", "set": 4}, {"word": "화순군", "pos": "(명사)", "hanja": "和順郡 — газрын нэр\n郡(고을 군)=тойрог", "mongolian": "Хвасун тойрог (Жолланам-До)", "korean_def": "전라남도의 한 군", "example": "화순군에는 천 개의 불상이 있는 천불동이 유명하다.", "set": 4}, {"word": "천불동", "pos": "(명사)", "hanja": "千(일천 천)=мянга\n佛(부처 불)=Будда\n洞(골 동)=хөндий", "mongolian": "Мянган бурхадын хөндий", "korean_def": "천 개의 불상이 있는 골짜기", "example": "화순 운주사의 천불동에는 수많은 불상이 늘어서 있다.", "set": 4}, {"word": "켜켜이", "pos": "(부사)", "hanja": "고유어", "mongolian": "давхар давхраар, давхарлан", "korean_def": "여러 겹으로", "example": "시루떡은 팥과 쌀가루를 켜켜이 쌓아 만든다.", "set": 4}, {"word": "와불", "pos": "(명사)", "hanja": "臥(누울 와)=хэвтэх\n佛(부처 불)=Будда", "mongolian": "хэвтэж буй Будда хөрөг", "korean_def": "누워 있는 불상", "example": "운주사에는 거대한 와불이 누워 있다.", "set": 4}, {"word": "절터", "pos": "(명사)", "hanja": "절=сүм\n터=суурь (고유어)", "mongolian": "сүмийн суурь, сүмийн үлдэгдэл", "korean_def": "절이 있던 자리", "example": "산속에서 옛 절터의 흔적을 발견했다.", "set": 4}, {"word": "일주문", "pos": "(명사)", "hanja": "一(한 일)=нэг\n柱(기둥 주)=багана\n門(문 문)=хаалга", "mongolian": "сүмийн орох хаалга (нэг баганат)", "korean_def": "절 입구의 기둥 하나로 된 문", "example": "일주문을 지나자 고요한 사찰의 풍경이 펼쳐졌다.", "set": 4}, {"word": "법의", "pos": "(명사)", "hanja": "法(법 법)=шашин, ном\n衣(옷 의)=хувцас", "mongolian": "ламын дээл, шашны хувцас", "korean_def": "승려가 입는 옷", "example": "스님은 단정한 법의를 입고 예불을 올렸다.", "set": 4}, {"word": "자락", "pos": "(명사)", "hanja": "고유어", "mongolian": "захан хормой, бэл (уулын), хаяа", "korean_def": "옷이나 산 등의 끝부분", "example": "산자락에 자리 잡은 마을은 한 폭의 그림 같았다.", "set": 4}, {"word": "불탑", "pos": "(명사)", "hanja": "佛(부처 불)=Будда\n塔(탑 탑)=суварга", "mongolian": "суварга, бурханы суварга", "korean_def": "부처를 모신 탑", "example": "절 마당에는 오래된 불탑이 우뚝 서 있다.", "set": 4}, {"word": "소꿉장난", "pos": "(명사)", "hanja": "고유어", "mongolian": "хүүхдийн тоглоом (гэр аж ахуйн дүр); өчүүхэн зүйл", "korean_def": "아이들이 살림하는 흉내를 내는 놀이", "example": "어릴 적 친구들과 소꿉장난을 하며 놀던 기억이 난다.", "set": 4}, {"word": "전경", "pos": "(명사)", "hanja": "全(온전할 전)=бүтэн\n景(볕 경)=үзэмж", "mongolian": "бүрэн дүр зураг, ерөнхий үзэмж", "korean_def": "전체의 경치", "example": "전망대에 오르니 도시의 전경이 한눈에 들어왔다.", "set": 4}, {"word": "알차다", "pos": "(형용사)", "hanja": "고유어", "mongolian": "агуулга баялаг, дүүрэн, ач холбогдолтой", "korean_def": "속이 꽉 차고 실속 있다", "example": "짧은 여행이었지만 일정이 알차서 만족스러웠다.", "set": 4}, {"word": "흐드러지다", "pos": "(형용사)", "hanja": "고유어", "mongolian": "дэлгэрэн цэцэглэх, бялхан дэлгэрэх", "korean_def": "매우 탐스럽고 화려하게 피다", "example": "봄이 되자 벚꽃이 흐드러지게 피었다.", "set": 4}, {"word": "만끽하다", "pos": "(동사)", "hanja": "滿(찰 만)=дүүрэн\n喫(마실 끽)=амтлах, эдлэх", "mongolian": "дээд зэргээр эдлэх, ханатлаа эдлэх", "korean_def": "마음껏 즐기다", "example": "휴가 동안 자유를 마음껏 만끽했다.", "set": 4}, {"word": "산해진미", "pos": "(명사)", "hanja": "山(메 산)=уул\n海(바다 해)=далай\n珍(보배 진)=ховор\n味(맛 미)=амт", "mongolian": "уул далайн дээжис, элбэг идээ", "korean_def": "산과 바다에서 나는 귀한 음식", "example": "잔칫상에는 산해진미가 가득 차려져 있었다.", "set": 4}, {"word": "오름", "pos": "(명사)", "hanja": "고유어 (제주 방언)", "mongolian": "жижиг галт уулын толгод (Жэжү), гүвээ", "korean_def": "제주의 작은 화산 언덕", "example": "제주의 오름에 올라 노을을 바라보았다.", "set": 4}, {"word": "들풀", "pos": "(명사)", "hanja": "들=хээр\n풀=өвс (고유어)", "mongolian": "хээрийн өвс, зэрлэг ургамал", "korean_def": "들에 자라는 풀", "example": "들풀이 바람에 흔들리는 풍경이 평화로웠다.", "set": 4}, {"word": "염색", "pos": "(명사)", "hanja": "染(물들 염)=будах\n色(빛 색)=өнгө", "mongolian": "будах, өнгө оруулах", "korean_def": "천이나 머리에 물을 들임", "example": "전통 방식으로 천을 염색하는 체험을 했다.", "set": 4}, {"word": "시장성", "pos": "(명사)", "hanja": "市(저자 시)=зах\n場(마당 장)=талбай\n性(성품 성)=чанар", "mongolian": "зах зээлийн боломж, борлогдох чадвар", "korean_def": "시장에서 팔릴 가능성", "example": "새 제품의 시장성을 면밀히 분석했다.", "set": 4}, {"word": "부각되다", "pos": "(동사)", "hanja": "浮(뜰 부)=хөвөх\n刻(새길 각)=сийлэх", "mongolian": "тодрох, онцлогдох, илрэх", "korean_def": "두드러지게 드러나다", "example": "환경 문제가 사회적 화두로 부각되었다.", "set": 4}, {"word": "만류하다", "pos": "(동사)", "hanja": "挽(당길 만)=татах\n留(머무를 류)=байлгах", "mongolian": "болиулах, татах, зогсоохыг ятгах", "korean_def": "못 하게 말리다", "example": "친구들이 만류했지만 그는 결국 회사를 그만두었다.", "set": 4}, {"word": "전폭적", "pos": "(관형사)", "hanja": "全(온전할 전)=бүтэн\n幅(폭 폭)=өргөн\n的(과녁 적)=~ийн чанарт", "mongolian": "бүрэн дүүрэн, бүх талын, цул", "korean_def": "있는 힘을 다하는", "example": "부모님의 전폭적인 지지 덕분에 꿈을 이룰 수 있었다.", "set": 4}, {"word": "강력계", "pos": "(명사)", "hanja": "强(강할 강)=хүчтэй\n力(힘 력)=хүч\n係(맬 계)=тасаг", "mongolian": "хүнд гэмт хэргийн тасаг (цагдаа)", "korean_def": "강력 범죄를 담당하는 경찰 부서", "example": "강력계 형사들이 사건 현장에 출동했다.", "set": 4}, {"word": "형사", "pos": "(명사)", "hanja": "刑(형벌 형)=ял\n事(일 사)=хэрэг", "mongolian": "мөрдөгч, эрүүгийн цагдаа", "korean_def": "범죄를 수사하는 경찰", "example": "형사는 단서를 모아 범인을 추적했다.", "set": 4}, {"word": "흉악하다", "pos": "(형용사)", "hanja": "凶(흉할 흉)=муу ёр\n惡(악할 악)=хорон", "mongolian": "харгис хэрцгий, аймшигтай", "korean_def": "성질이 거칠고 사납다", "example": "흉악한 범죄를 막기 위해 순찰을 강화했다.", "set": 4}, {"word": "선착순", "pos": "(명사)", "hanja": "先(먼저 선)=эхэлж\n着(붙을 착)=хүрэх\n順(순할 순)=дараалал", "mongolian": "ирсэн дарааллаар (эхэлж ирсэн)", "korean_def": "먼저 온 순서", "example": "행사 기념품은 선착순으로 나눠 드립니다.", "set": 4}, {"word": "헤매다", "pos": "(동사)", "hanja": "고유어", "mongolian": "тэнэх, төөрөх, замаа алдах", "korean_def": "길을 찾지 못하고 돌아다니다", "example": "낯선 도시에서 길을 헤매다 겨우 호텔을 찾았다.", "set": 4}, {"word": "군데", "pos": "(명사)", "hanja": "고유어 (тоолох нэгж)", "mongolian": "газар, хэсэг (тоолох нэгж)", "korean_def": "곳을 세는 단위", "example": "여행하면서 여러 군데를 둘러보았다.", "set": 4}, {"word": "가시밭길을 가다", "pos": "(관용구)", "hanja": "고유어 — өргөст зам", "mongolian": "өргөст замаар явах, зовлонт амьдрах", "korean_def": "어렵고 험난한 길을 가다", "example": "사업 초기에는 가시밭길을 가는 듯한 고생을 했다.", "set": 4}, {"word": "고생문이 훤하다", "pos": "(관용구)", "hanja": "苦生(고생)=зовлон зүдүүр (고유어 표현)", "mongolian": "ирээдүйд зовох нь илэрхий, хүнд цаг тодорхой", "korean_def": "앞으로 고생할 일이 뻔하다", "example": "준비도 없이 시작했으니 고생문이 훤하다.", "set": 4}, {"word": "눈칫밥을 먹다", "pos": "(관용구)", "hanja": "고유어", "mongolian": "бусдын нүүр царай харж амьдрах", "korean_def": "남의 눈치를 보며 지내다", "example": "어린 시절 친척 집에서 눈칫밥을 먹으며 자랐다.", "set": 4}, {"word": "산전수전을 다 겪다", "pos": "(관용구)", "hanja": "山(산)=уул\n戰(전)=тулаан\n水(수)=ус — уул, усны тулаан", "mongolian": "бүх төрлийн зовлон бэрхшээл туулах", "korean_def": "온갖 고생을 다 겪다", "example": "그는 산전수전을 다 겪은 노련한 사업가다.", "set": 4}, {"word": "피땀을 흘리다", "pos": "(관용구)", "hanja": "고유어 — цус хөлс", "mongolian": "цус хөлсөө урсгах, шамдан зүтгэх", "korean_def": "온갖 노력과 고생을 다하다", "example": "선수들은 우승을 위해 피땀을 흘리며 훈련했다.", "set": 4}, {"word": "문전성시", "pos": "(명사)", "hanja": "門(문 문)=хаалга\n前(앞 전)=урд\n成(이룰 성)=болох\n市(저자 시)=зах", "mongolian": "үүдэн дээр зах зээл шиг хүн ихтэй, олон зочинтой", "korean_def": "찾아오는 사람이 많아 문 앞이 시장 같음", "example": "맛집으로 소문이 나서 가게는 늘 문전성시를 이룬다.", "set": 4}, {"word": "방방곡곡", "pos": "(명사)", "hanja": "坊(동네 방)=хороо\n曲(굽을 곡)=булан", "mongolian": "газар бүр, өнцөг булан бүр", "korean_def": "한 군데도 빠짐없는 모든 곳", "example": "그는 전국 방방곡곡을 여행하며 사진을 찍었다.", "set": 4}, {"word": "삼삼오오", "pos": "(부사)", "hanja": "三(석 삼)=гурав\n五(다섯 오)=тав", "mongolian": "гурав тав, бүлэг бүлгээрээ", "korean_def": "서너 명씩 무리 지어", "example": "사람들이 삼삼오오 모여 이야기를 나누고 있었다.", "set": 4}, {"word": "유유자적", "pos": "(명사)", "hanja": "悠(멀 유)=уужим\n自(스스로 자)=өөрөө\n適(맞을 적)=тохирох", "mongolian": "тайван чөлөөтэй амьдрах, амар амгалан", "korean_def": "여유롭게 마음 가는 대로 사는 것", "example": "그는 은퇴 후 시골에서 유유자적 살고 있다.", "set": 4}, {"word": "점입가경", "pos": "(명사)", "hanja": "漸(점점 점)=аажмаар\n入(들 입)=орох\n佳(아름다울 가)=сайхан\n境(지경 경)=байдал", "mongolian": "улам сонирхолтой/гайхалтай болох; (заримдаа) улам дор болох", "korean_def": "갈수록 더 흥미롭거나 우스워짐", "example": "단풍이 짙어질수록 산의 경치가 점입가경이다.", "set": 4}];
+const SENTS={"안배": ["시간 안배를 잘해야 시험에서 좋은 결과를 얻을 수 있다.", "행사 일정의 안배가 적절하여 모든 순서가 매끄럽게 진행되었다.", "업무를 효율적으로 안배하면 야근을 줄일 수 있다."], "확충하다": ["정부는 복지 예산을 확충하기로 결정했다.", "도서관은 장서를 확충하여 이용자들의 만족도를 높였다.", "인력을 확충해야 늘어나는 업무를 감당할 수 있다."], "악용되다": ["개인 정보가 범죄에 악용되지 않도록 주의해야 한다.", "좋은 제도도 잘못하면 악용될 수 있다.", "익명성이 악용되어 온라인 폭력이 늘고 있다."], "조성하다": ["시에서는 시민을 위한 공원을 새로 조성했다.", "편안한 분위기를 조성하여 회의를 부드럽게 이끌었다.", "기업은 연구 기금을 조성하여 신기술 개발에 투자했다."], "맵시": ["그녀는 한복을 맵시 있게 차려입고 행사에 참석했다.", "옷의 맵시를 살리려면 몸에 잘 맞는 사이즈를 골라야 한다.", "같은 옷이라도 입는 사람에 따라 맵시가 다르다."], "즐비하다": ["거리에는 음식점이 즐비하여 무엇을 먹을지 고르기 어려웠다.", "고층 빌딩이 즐비한 도심은 늘 사람들로 붐빈다.", "시장에는 다양한 물건을 파는 가게가 즐비했다."], "덤": ["과일을 많이 샀더니 주인이 덤으로 몇 개를 더 주었다.", "단골손님에게는 덤을 얹어 주는 인심이 후한 가게다.", "행사 기간에 사면 덤으로 사은품을 받을 수 있다."], "회전식": ["이 식당은 회전식 초밥으로 유명하여 손님이 많다.", "회전식 문은 열고 닫는 수고를 덜어 준다.", "회전식 주차장은 좁은 공간을 효율적으로 활용한다."], "쏠쏠하다": ["주말마다 아르바이트를 했더니 수입이 쏠쏠했다.", "작은 가게지만 매출이 쏠쏠해서 운영에 어려움이 없다.", "중고 물건을 팔았더니 용돈벌이가 쏠쏠했다."], "운치": ["비 오는 날 한옥 카페는 운치가 있어 인기가 많다.", "오래된 골목길은 옛 정취가 남아 운치를 더했다.", "단풍이 물든 산길은 가을의 운치를 한껏 느끼게 했다."], "근현대식": ["이 건물은 근현대식 디자인으로 지어져 독특한 느낌을 준다.", "전통과 근현대식이 어우러진 거리가 관광객에게 인기다.", "박물관에는 근현대식 가구가 전시되어 있다."], "전라북도": ["전라북도는 맛있는 음식으로 유명한 지역이다.", "전라북도 전주는 한옥마을로 많은 관광객을 끌어모은다.", "그는 전라북도 출신으로 고향 음식을 자랑스러워한다."], "순창": ["순창은 고추장으로 전국에 이름이 알려진 고장이다.", "순창의 장맛은 깨끗한 물과 기후 덕분이라고 한다.", "가족과 함께 순창의 전통 장 마을을 둘러보았다."], "장독": ["마당에 놓인 장독에서 된장이 익어 가고 있다.", "할머니는 장독을 햇볕에 두어 장맛을 좋게 했다.", "장독 뚜껑을 열자 구수한 냄새가 풍겼다."], "찹쌀": ["찹쌀로 떡을 만들면 쫄깃한 식감이 난다.", "찹쌀을 넣어 죽을 끓이니 더 부드러웠다.", "명절에는 찹쌀로 만든 음식을 즐겨 먹는다."], "메주": ["메주를 띄워야 맛있는 된장을 만들 수 있다.", "처마 밑에 메주를 매달아 발효시켰다.", "메주 냄새가 구수하게 온 집안에 퍼졌다."], "발효": ["김치는 발효 과정을 거쳐 깊은 맛을 낸다.", "발효 식품은 건강에 좋다고 알려져 있다.", "온도에 따라 발효 속도가 달라진다."], "차별화되다": ["독특한 디자인으로 다른 제품과 차별화되었다.", "차별화된 서비스로 고객의 마음을 사로잡았다.", "경쟁에서 살아남으려면 차별화되는 전략이 필요하다."], "광활하다": ["광활한 초원을 보니 가슴이 탁 트이는 기분이었다.", "끝없이 광활한 바다 앞에서 사진을 찍었다.", "광활한 평야에 황금빛 벼가 물결치고 있었다."], "산란": ["연어는 산란을 위해 강을 거슬러 올라간다.", "봄이 되면 개구리의 산란이 시작된다.", "산란 시기에는 어획을 금지하여 자원을 보호한다."], "천일염": ["천일염은 미네랄이 풍부해 건강에 좋다.", "갯벌의 염전에서 천일염을 생산한다.", "김장에는 천일염을 쓰는 것이 좋다고 한다."], "염장": ["냉장고가 없던 시절에는 염장으로 생선을 보관했다.", "염장한 고등어는 짭짤한 맛이 일품이다.", "채소를 염장하면 오래 두고 먹을 수 있다."], "삼박자를 고루 갖추다": ["그 식당은 맛, 가격, 분위기의 삼박자를 고루 갖추었다.", "실력, 인성, 노력의 삼박자를 고루 갖추고 있는 선수다.", "좋은 여행지는 경치, 음식, 교통의 삼박자를 고루 갖추어야 한다."], "고온다습": ["여름철 고온다습한 날씨에는 음식이 쉽게 상한다.", "고온다습한 기후는 곰팡이가 자라기 쉽다.", "이 지역은 고온다습하여 열대 작물 재배에 적합하다."], "한랭건조": ["겨울에는 한랭건조한 바람이 불어 피부가 트기 쉽다.", "한랭건조한 날씨에는 산불에 특히 조심해야 한다.", "이 지역의 한랭건조한 기후 덕분에 과일이 달다."], "피서지": ["여름이면 시원한 계곡이 인기 있는 피서지가 된다.", "가족과 함께 바닷가 피서지로 휴가를 떠났다.", "유명한 피서지는 성수기에 사람들로 붐빈다."], "여윳돈": ["여윳돈이 생기면 조금씩 저축하는 습관을 들였다.", "여윳돈으로 평소 사고 싶던 책을 샀다.", "여윳돈이 없어서 이번 여행은 미루기로 했다."], "평수": ["집을 고를 때 평수와 위치를 함께 고려했다.", "가족 수에 비해 평수가 작아 조금 좁게 느껴진다.", "넓은 평수의 사무실로 이사하여 직원들이 만족했다."], "한양도성": ["한양도성을 따라 걸으면 서울 시내가 한눈에 보인다.", "한양도성은 조선의 수도를 지키기 위해 쌓은 성이다.", "주말마다 한양도성 둘레길을 걷는 사람들이 많다."], "깃들다": ["오래된 건물에는 옛사람들의 정성이 깃들어 있다.", "이 노래에는 작곡가의 슬픔이 깃들어 있다.", "산속 마을에는 고요한 평화가 깃들어 있었다."], "도보": ["회사까지 도보로 십 분이면 도착할 수 있다.", "도보 여행은 천천히 풍경을 즐길 수 있어 좋다.", "가까운 거리는 도보로 이동하는 것이 건강에 좋다."], "열풍": ["최근 건강식에 대한 열풍이 거세게 불고 있다.", "한류 열풍 덕분에 한국 문화에 대한 관심이 높아졌다.", "부동산 투자 열풍이 한동안 사회를 휩쓸었다."], "탐방로": ["국립공원에는 다양한 탐방로가 잘 정비되어 있다.", "초보자를 위한 짧은 탐방로부터 걸어 보기로 했다.", "단풍철에는 탐방로마다 등산객으로 붐빈다."], "백미": ["이 영화의 백미는 마지막 반전 장면이다.", "가을 단풍은 이 산행의 백미라고 할 수 있다.", "콘서트의 백미는 앙코르 무대였다."], "꼬불꼬불": ["산길이 꼬불꼬불하여 운전하기가 쉽지 않았다.", "꼬불꼬불한 골목을 지나자 작은 카페가 나타났다.", "강물이 꼬불꼬불 흐르며 들판을 가로질렀다."], "국보": ["숭례문은 대한민국 국보로 지정되어 있다.", "이 그림은 역사적 가치가 높아 국보로 보존된다.", "국보를 관람하려면 사진 촬영 규칙을 지켜야 한다."], "요충지": ["이 성은 예부터 군사적 요충지였다.", "두 강이 만나는 요충지에 도시가 발달했다.", "교통의 요충지여서 물류 기지로 적합하다."], "인부": ["공사 현장에서 인부들이 땀 흘려 일하고 있다.", "옛날에는 성을 쌓는 데 많은 인부가 동원되었다.", "인부들의 노고 덕분에 다리가 완성되었다."], "동원되다": ["행사 준비에 많은 자원봉사자가 동원되었다.", "재난 현장에 군인과 소방관이 동원되었다.", "성을 쌓는 데 수많은 백성이 동원되었다."], "감안하다": ["날씨를 감안하여 일정을 하루 앞당겼다.", "그의 어려운 형편을 감안해 비용을 깎아 주었다.", "초보자임을 감안하면 꽤 잘한 편이다."], "축성": ["축성에는 오랜 시간과 많은 인력이 필요했다.", "적의 침입을 막기 위해 산 위에 축성을 했다.", "이 성의 축성 기술은 당시로서는 매우 뛰어났다."], "복원": ["화재로 소실된 문화재의 복원 작업이 진행 중이다.", "옛 모습 그대로 다리를 복원하기로 결정했다.", "복원을 마친 궁궐이 다시 시민에게 공개되었다."], "헐리다": ["오래된 건물이 재개발로 인해 헐리게 되었다.", "낡은 담장이 헐리고 새 울타리가 세워졌다.", "추억이 깃든 학교가 헐리게 되어 마음이 아팠다."], "육교식": ["이 구간은 육교식 통로로 안전하게 길을 건널 수 있다.", "육교식 구조로 도로 위를 가로질러 연결했다.", "육교식 산책로에서 도시 풍경을 내려다보았다."], "고스란히": ["옛 모습이 고스란히 남아 있는 마을을 둘러보았다.", "그동안의 노력이 결과에 고스란히 드러났다.", "할머니의 손맛이 이 음식에 고스란히 담겨 있다."], "풀풀": ["빵집에서 고소한 냄새가 풀풀 풍겨 나왔다.", "마른 길에서 흙먼지가 풀풀 날렸다.", "국밥집에서는 구수한 냄새가 풀풀 났다."], "풍기다": ["부엌에서 맛있는 냄새가 풍기고 있었다.", "그는 어딘가 모르게 예술가다운 분위기를 풍기고 있다.", "오래된 책에서 특유의 향이 풍기는 듯했다."], "사시사철": ["이곳은 사시사철 관광객의 발길이 끊이지 않는다.", "사시사철 푸른 소나무가 마을을 지키고 있다.", "그 온천은 사시사철 따뜻한 물이 솟아난다."], "완주": ["완주는 전라북도에 있는 자연이 아름다운 고장이다.", "그는 마라톤을 완주하고 큰 성취감을 느꼈다.", "완주 지역에는 유명한 사찰과 산이 많다."], "축조되다": ["이 성은 수백 년 전에 축조된 것이다.", "강을 따라 긴 둑이 축조되었다.", "견고하게 축조된 다리는 오랜 세월을 견뎠다."], "축조": ["성의 축조에는 수많은 사람이 참여했다.", "댐의 축조로 홍수 피해를 줄일 수 있었다.", "정교한 축조 기술이 건축물의 가치를 높인다."], "화순군": ["화순군에는 천 개의 불상이 있는 천불동이 유명하다.", "화순군은 고인돌 유적으로도 잘 알려져 있다.", "가족과 함께 화순군의 사찰을 방문했다."], "천불동": ["화순 운주사의 천불동에는 수많은 불상이 늘어서 있다.", "천불동을 거닐며 옛사람들의 신앙심을 느꼈다.", "천불동의 독특한 불상들은 보는 이를 신비롭게 한다."], "켜켜이": ["시루떡은 팥과 쌀가루를 켜켜이 쌓아 만든다.", "세월의 흔적이 벽에 켜켜이 쌓여 있었다.", "낙엽이 켜켜이 쌓인 숲길을 걸었다."], "와불": ["운주사에는 거대한 와불이 누워 있다.", "와불은 부처가 열반에 든 모습을 표현한 것이다.", "산비탈에 새겨진 와불이 인상적이었다."], "절터": ["산속에서 옛 절터의 흔적을 발견했다.", "절터에는 무너진 석탑만이 남아 있었다.", "발굴 조사를 통해 천 년 전 절터가 드러났다."], "일주문": ["일주문을 지나자 고요한 사찰의 풍경이 펼쳐졌다.", "단청이 아름다운 일주문이 방문객을 맞이했다.", "일주문은 속세와 절의 경계를 나타낸다."], "법의": ["스님은 단정한 법의를 입고 예불을 올렸다.", "회색 법의를 입은 스님이 마당을 쓸고 있었다.", "법의는 욕심을 버린 수행자의 삶을 상징한다."], "자락": ["산자락에 자리 잡은 마을은 한 폭의 그림 같았다.", "치마 자락이 바람에 살랑살랑 날렸다.", "구름이 산 자락을 부드럽게 감싸고 있었다."], "불탑": ["절 마당에는 오래된 불탑이 우뚝 서 있다.", "정교하게 조각된 불탑이 문화재로 지정되었다.", "불탑 앞에서 두 손을 모아 소원을 빌었다."], "소꿉장난": ["어릴 적 친구들과 소꿉장난을 하며 놀던 기억이 난다.", "그들의 다툼은 마치 소꿉장난처럼 사소했다.", "아이들이 모래밭에서 소꿉장난에 푹 빠져 있었다."], "전경": ["전망대에 오르니 도시의 전경이 한눈에 들어왔다.", "산 정상에서 바라본 마을의 전경이 아름다웠다.", "사진에 항구의 전경을 고스란히 담았다."], "알차다": ["짧은 여행이었지만 일정이 알차서 만족스러웠다.", "강의가 알차서 많은 것을 배울 수 있었다.", "작지만 알차게 꾸민 가게가 손님들에게 사랑받는다."], "흐드러지다": ["봄이 되자 벚꽃이 흐드러지게 피었다.", "꽃이 흐드러지게 핀 꽃밭에서 사진을 찍으며 봄을 즐겼다.", "가지마다 흐드러지게 핀 꽃이 장관을 이루었다."], "만끽하다": ["휴가 동안 자유를 마음껏 만끽했다.", "정상에 올라 시원한 바람을 만끽했다.", "가족과 함께 여유로운 주말을 만끽했다."], "산해진미": ["잔칫상에는 산해진미가 가득 차려져 있었다.", "그 식당은 산해진미를 한 상에 맛볼 수 있어 유명하다.", "산해진미가 부럽지 않을 만큼 소박한 밥상이 정겨웠다."], "오름": ["제주의 오름에 올라 노을을 바라보았다.", "오름 정상에서는 섬 전체가 한눈에 보인다.", "푸른 들판 곳곳에 크고 작은 오름이 솟아 있다."], "들풀": ["들풀이 바람에 흔들리는 풍경이 평화로웠다.", "이름 모를 들풀들이 길가에 가득 피어 있었다.", "들풀처럼 강인하게 살아가는 사람들이 많다."], "염색": ["전통 방식으로 천을 염색하는 체험을 했다.", "그녀는 머리를 밝은 색으로 염색했다.", "천연 재료로 염색한 옷은 색이 은은하다."], "시장성": ["새 제품의 시장성을 면밀히 분석했다.", "아무리 좋은 기술도 시장성이 없으면 성공하기 어렵다.", "시장성이 높은 상품을 우선 개발하기로 했다."], "부각되다": ["환경 문제가 사회적 화두로 부각되었다.", "이번 일로 그의 능력이 새롭게 부각되었다.", "건강에 대한 관심이 높아지며 채식이 부각되고 있다."], "만류하다": ["친구들이 만류했지만 그는 결국 회사를 그만두었다.", "위험하다며 가족이 등반을 만류했다.", "화가 난 그를 주변 사람들이 간신히 만류했다."], "전폭적": ["부모님의 전폭적인 지지 덕분에 꿈을 이룰 수 있었다.", "회사는 새 프로젝트에 전폭적인 투자를 결정했다.", "관객들은 그의 무대에 전폭적인 성원을 보냈다."], "강력계": ["강력계 형사들이 사건 현장에 출동했다.", "그는 오랫동안 강력계에서 일한 베테랑 경찰이다.", "강력계는 살인이나 강도 같은 중대 범죄를 수사한다."], "형사": ["형사는 단서를 모아 범인을 추적했다.", "베테랑 형사의 날카로운 관찰력이 사건을 해결했다.", "형사들은 밤낮없이 잠복근무를 이어 갔다."], "흉악하다": ["흉악한 범죄를 막기 위해 순찰을 강화했다.", "그 사건의 범인은 매우 흉악한 인물이었다.", "흉악한 표정의 인물이 골목에서 나타났다."], "선착순": ["행사 기념품은 선착순으로 나눠 드립니다.", "인기 강좌라 선착순 마감되는 경우가 많다.", "선착순 백 명에게 할인 혜택을 제공한다."], "헤매다": ["낯선 도시에서 길을 헤매다 겨우 호텔을 찾았다.", "답을 찾지 못해 한참을 헤매고 있었다.", "안개 속에서 방향을 잃고 헤매고 말았다."], "군데": ["여행하면서 여러 군데를 둘러보았다.", "옷에 구멍이 몇 군데 나 있었다.", "한 군데도 빠짐없이 꼼꼼히 살펴보았다."], "가시밭길을 가다": ["사업 초기에는 가시밭길을 가는 듯한 고생을 했다.", "남들이 꺼리는 가시밭길을 가면서도 그는 포기하지 않았다.", "성공하려면 때로는 가시밭길을 가야 한다."], "고생문이 훤하다": ["준비도 없이 시작했으니 고생문이 훤하다.", "그런 무리한 계획으로는 고생문이 훤히 보인다.", "빚을 내서 시작한 사업이라 고생문이 훤했다."], "눈칫밥을 먹다": ["어린 시절 친척 집에서 눈칫밥을 먹으며 자랐다.", "회사에서 눈칫밥을 먹느니 차라리 그만두고 싶었다.", "더부살이하면서 눈칫밥을 먹는 설움을 겪었다."], "산전수전을 다 겪다": ["그는 산전수전을 다 겪은 노련한 사업가다.", "산전수전을 다 겪고 나니 웬만한 일에는 흔들리지 않는다.", "산전수전을 다 겪은 선배의 조언은 큰 도움이 되었다."], "피땀을 흘리다": ["선수들은 우승을 위해 피땀을 흘리며 훈련했다.", "피땀을 흘리며 모은 돈을 신중하게 투자했다.", "피땀을 흘리며 노력한 끝에 마침내 성공을 거두었다."], "문전성시": ["맛집으로 소문이 나서 가게는 늘 문전성시를 이룬다.", "개업 첫날부터 손님이 몰려 문전성시였다.", "명의로 알려진 병원은 환자들로 문전성시다."], "방방곡곡": ["그는 전국 방방곡곡을 여행하며 사진을 찍었다.", "좋은 소식이 방방곡곡으로 퍼져 나갔다.", "방방곡곡에서 모인 사람들이 한자리에 어울렸다."], "삼삼오오": ["사람들이 삼삼오오 모여 이야기를 나누고 있었다.", "학생들이 삼삼오오 짝을 지어 교문을 나섰다.", "공원에는 삼삼오오 산책하는 사람들이 보였다."], "유유자적": ["그는 은퇴 후 시골에서 유유자적 살고 있다.", "바쁜 일상을 떠나 유유자적한 시간을 보냈다.", "자연 속에서 유유자적 지내는 삶을 꿈꾼다."], "점입가경": ["단풍이 짙어질수록 산의 경치가 점입가경이다.", "이야기가 진행될수록 내용이 점입가경으로 흥미로웠다.", "두 사람의 말다툼이 점입가경으로 치달았다."]};
+const FILL_RAW=[{"w": "안배", "p": "(명사)", "cat": "noun", "m": "зохистой хуваарилалт, төлөвлөлт", "k": "알맞게 잘 배치하거나 처리함", "s": "시간 안배를 잘해야 시험에서 좋은 결과를 얻을 수 있다.", "n": 1, "d": ["맵시", "덤", "회전식"]}, {"w": "안배", "p": "(명사)", "cat": "noun", "m": "зохистой хуваарилалт, төлөвлөлт", "k": "알맞게 잘 배치하거나 처리함", "s": "행사 일정의 안배가 적절하여 모든 순서가 매끄럽게 진행되었다.", "n": 2, "d": ["맵시", "덤", "회전식"]}, {"w": "안배", "p": "(명사)", "cat": "noun", "m": "зохистой хуваарилалт, төлөвлөлт", "k": "알맞게 잘 배치하거나 처리함", "s": "업무를 효율적으로 안배하면 야근을 줄일 수 있다.", "n": 3, "d": ["맵시", "덤", "회전식"]}, {"w": "확충하다", "p": "(동사)", "cat": "verb", "m": "өргөтгөх, нэмэгдүүлэх, баяжуулах", "k": "늘리고 넓혀 충실하게 하다", "s": "정부는 복지 예산을 확충하기로 결정했다.", "n": 1, "d": ["조성하다", "차별화되다", "삼박자를 고루 갖추다"]}, {"w": "확충하다", "p": "(동사)", "cat": "verb", "m": "өргөтгөх, нэмэгдүүлэх, баяжуулах", "k": "늘리고 넓혀 충실하게 하다", "s": "도서관은 장서를 확충하여 이용자들의 만족도를 높였다.", "n": 2, "d": ["조성하다", "차별화되다", "삼박자를 고루 갖추다"]}, {"w": "확충하다", "p": "(동사)", "cat": "verb", "m": "өргөтгөх, нэмэгдүүлэх, баяжуулах", "k": "늘리고 넓혀 충실하게 하다", "s": "인력을 확충해야 늘어나는 업무를 감당할 수 있다.", "n": 3, "d": ["조성하다", "차별화되다", "삼박자를 고루 갖추다"]}, {"w": "악용되다", "p": "(동사)", "cat": "verb", "m": "буруугаар ашиглагдах", "k": "나쁘게 이용되다", "s": "개인 정보가 범죄에 악용되지 않도록 주의해야 한다.", "n": 1, "d": ["차별화되다", "삼박자를 고루 갖추다", "깃들다"]}, {"w": "악용되다", "p": "(동사)", "cat": "verb", "m": "буруугаар ашиглагдах", "k": "나쁘게 이용되다", "s": "좋은 제도도 잘못하면 악용될 수 있다.", "n": 2, "d": ["차별화되다", "삼박자를 고루 갖추다", "깃들다"]}, {"w": "악용되다", "p": "(동사)", "cat": "verb", "m": "буруугаар ашиглагдах", "k": "나쁘게 이용되다", "s": "익명성이 악용되어 온라인 폭력이 늘고 있다.", "n": 3, "d": ["차별화되다", "삼박자를 고루 갖추다", "깃들다"]}, {"w": "조성하다", "p": "(동사)", "cat": "verb", "m": "бий болгох, бүрдүүлэх, бүтээх", "k": "무엇을 만들어 이루다", "s": "시에서는 시민을 위한 공원을 새로 조성했다.", "n": 1, "d": ["삼박자를 고루 갖추다", "깃들다", "동원되다"]}, {"w": "조성하다", "p": "(동사)", "cat": "verb", "m": "бий болгох, бүрдүүлэх, бүтээх", "k": "무엇을 만들어 이루다", "s": "편안한 분위기를 조성하여 회의를 부드럽게 이끌었다.", "n": 2, "d": ["삼박자를 고루 갖추다", "깃들다", "동원되다"]}, {"w": "조성하다", "p": "(동사)", "cat": "verb", "m": "бий болгох, бүрдүүлэх, бүтээх", "k": "무엇을 만들어 이루다", "s": "기업은 연구 기금을 조성하여 신기술 개발에 투자했다.", "n": 3, "d": ["삼박자를 고루 갖추다", "깃들다", "동원되다"]}, {"w": "맵시", "p": "(명사)", "cat": "noun", "m": "гоё дүр, гоо үзэмж, дэгжин байдал", "k": "모양새가 아름답고 보기 좋은 모습", "s": "그녀는 한복을 맵시 있게 차려입고 행사에 참석했다.", "n": 1, "d": ["근현대식", "전라북도", "순창"]}, {"w": "맵시", "p": "(명사)", "cat": "noun", "m": "гоё дүр, гоо үзэмж, дэгжин байдал", "k": "모양새가 아름답고 보기 좋은 모습", "s": "옷의 맵시를 살리려면 몸에 잘 맞는 사이즈를 골라야 한다.", "n": 2, "d": ["근현대식", "전라북도", "순창"]}, {"w": "맵시", "p": "(명사)", "cat": "noun", "m": "гоё дүр, гоо үзэмж, дэгжин байдал", "k": "모양새가 아름답고 보기 좋은 모습", "s": "같은 옷이라도 입는 사람에 따라 맵시가 다르다.", "n": 3, "d": ["근현대식", "전라북도", "순창"]}, {"w": "즐비하다", "p": "(형용사)", "cat": "adj", "m": "нягт эрэгнэн зэрэгцэх, олноороо жагсах", "k": "빽빽하게 늘어서 있다", "s": "거리에는 음식점이 즐비하여 무엇을 먹을지 고르기 어려웠다.", "n": 1, "d": ["쏠쏠하다", "광활하다", "알차다"]}, {"w": "즐비하다", "p": "(형용사)", "cat": "adj", "m": "нягт эрэгнэн зэрэгцэх, олноороо жагсах", "k": "빽빽하게 늘어서 있다", "s": "고층 빌딩이 즐비한 도심은 늘 사람들로 붐빈다.", "n": 2, "d": ["쏠쏠하다", "광활하다", "알차다"]}, {"w": "즐비하다", "p": "(형용사)", "cat": "adj", "m": "нягт эрэгнэн зэрэгцэх, олноороо жагсах", "k": "빽빽하게 늘어서 있다", "s": "시장에는 다양한 물건을 파는 가게가 즐비했다.", "n": 3, "d": ["쏠쏠하다", "광활하다", "알차다"]}, {"w": "덤", "p": "(명사)", "cat": "noun", "m": "нэмэлт, дагалдан өгөх зүйл, бэлэг", "k": "물건을 살 때 더 주는 것", "s": "과일을 많이 샀더니 주인이 덤으로 몇 개를 더 주었다.", "n": 1, "d": ["순창", "장독", "찹쌀"]}, {"w": "덤", "p": "(명사)", "cat": "noun", "m": "нэмэлт, дагалдан өгөх зүйл, бэлэг", "k": "물건을 살 때 더 주는 것", "s": "단골손님에게는 덤을 얹어 주는 인심이 후한 가게다.", "n": 2, "d": ["순창", "장독", "찹쌀"]}, {"w": "덤", "p": "(명사)", "cat": "noun", "m": "нэмэлт, дагалдан өгөх зүйл, бэлэг", "k": "물건을 살 때 더 주는 것", "s": "행사 기간에 사면 덤으로 사은품을 받을 수 있다.", "n": 3, "d": ["순창", "장독", "찹쌀"]}, {"w": "회전식", "p": "(명사)", "cat": "noun", "m": "эргэдэг хэлбэрийн", "k": "빙빙 돌아가는 방식", "s": "이 식당은 회전식 초밥으로 유명하여 손님이 많다.", "n": 1, "d": ["장독", "찹쌀", "메주"]}, {"w": "회전식", "p": "(명사)", "cat": "noun", "m": "эргэдэг хэлбэрийн", "k": "빙빙 돌아가는 방식", "s": "회전식 문은 열고 닫는 수고를 덜어 준다.", "n": 2, "d": ["장독", "찹쌀", "메주"]}, {"w": "회전식", "p": "(명사)", "cat": "noun", "m": "эргэдэг хэлбэрийн", "k": "빙빙 돌아가는 방식", "s": "회전식 주차장은 좁은 공간을 효율적으로 활용한다.", "n": 3, "d": ["장독", "찹쌀", "메주"]}, {"w": "쏠쏠하다", "p": "(형용사)", "cat": "adj", "m": "гайгүй, тааруухан биш (орлого, хэмжээ)", "k": "수입이나 양이 어느 정도 괜찮다", "s": "주말마다 아르바이트를 했더니 수입이 쏠쏠했다.", "n": 1, "d": ["흐드러지다", "흉악하다", "즐비하다"]}, {"w": "쏠쏠하다", "p": "(형용사)", "cat": "adj", "m": "гайгүй, тааруухан биш (орлого, хэмжээ)", "k": "수입이나 양이 어느 정도 괜찮다", "s": "작은 가게지만 매출이 쏠쏠해서 운영에 어려움이 없다.", "n": 2, "d": ["흐드러지다", "흉악하다", "즐비하다"]}, {"w": "쏠쏠하다", "p": "(형용사)", "cat": "adj", "m": "гайгүй, тааруухан биш (орлого, хэмжээ)", "k": "수입이나 양이 어느 정도 괜찮다", "s": "중고 물건을 팔았더니 용돈벌이가 쏠쏠했다.", "n": 3, "d": ["흐드러지다", "흉악하다", "즐비하다"]}, {"w": "운치", "p": "(명사)", "cat": "noun", "m": "дур булаам уур амьсгал, гоо сайхан, амт шимт", "k": "고상하고 우아한 멋", "s": "비 오는 날 한옥 카페는 운치가 있어 인기가 많다.", "n": 1, "d": ["메주", "발효", "산란"]}, {"w": "운치", "p": "(명사)", "cat": "noun", "m": "дур булаам уур амьсгал, гоо сайхан, амт шимт", "k": "고상하고 우아한 멋", "s": "오래된 골목길은 옛 정취가 남아 운치를 더했다.", "n": 2, "d": ["메주", "발효", "산란"]}, {"w": "운치", "p": "(명사)", "cat": "noun", "m": "дур булаам уур амьсгал, гоо сайхан, амт шимт", "k": "고상하고 우아한 멋", "s": "단풍이 물든 산길은 가을의 운치를 한껏 느끼게 했다.", "n": 3, "d": ["메주", "발효", "산란"]}, {"w": "근현대식", "p": "(명사)", "cat": "noun", "m": "орчин үеийн загвар", "k": "근대와 현대의 양식", "s": "이 건물은 근현대식 디자인으로 지어져 독특한 느낌을 준다.", "n": 1, "d": ["발효", "산란", "천일염"]}, {"w": "근현대식", "p": "(명사)", "cat": "noun", "m": "орчин үеийн загвар", "k": "근대와 현대의 양식", "s": "전통과 근현대식이 어우러진 거리가 관광객에게 인기다.", "n": 2, "d": ["발효", "산란", "천일염"]}, {"w": "근현대식", "p": "(명사)", "cat": "noun", "m": "орчин үеийн загвар", "k": "근대와 현대의 양식", "s": "박물관에는 근현대식 가구가 전시되어 있다.", "n": 3, "d": ["발효", "산란", "천일염"]}, {"w": "전라북도", "p": "(명사)", "cat": "noun", "m": "Жолла-Пукдо муж (БНСУ-ын баруун өмнөд)", "k": "한국 남서부의 행정 구역", "s": "전라북도는 맛있는 음식으로 유명한 지역이다.", "n": 1, "d": ["산란", "천일염", "염장"]}, {"w": "전라북도", "p": "(명사)", "cat": "noun", "m": "Жолла-Пукдо муж (БНСУ-ын баруун өмнөд)", "k": "한국 남서부의 행정 구역", "s": "전라북도 전주는 한옥마을로 많은 관광객을 끌어모은다.", "n": 2, "d": ["산란", "천일염", "염장"]}, {"w": "전라북도", "p": "(명사)", "cat": "noun", "m": "Жолла-Пукдо муж (БНСУ-ын баруун өмнөд)", "k": "한국 남서부의 행정 구역", "s": "그는 전라북도 출신으로 고향 음식을 자랑스러워한다.", "n": 3, "d": ["산란", "천일염", "염장"]}, {"w": "순창", "p": "(명사)", "cat": "noun", "m": "Сунчан (шар буурцагны паст алдартай тойрог)", "k": "전라북도의 한 군 (고추장으로 유명)", "s": "순창은 고추장으로 전국에 이름이 알려진 고장이다.", "n": 1, "d": ["천일염", "염장", "고온다습"]}, {"w": "순창", "p": "(명사)", "cat": "noun", "m": "Сунчан (шар буурцагны паст алдартай тойрог)", "k": "전라북도의 한 군 (고추장으로 유명)", "s": "순창의 장맛은 깨끗한 물과 기후 덕분이라고 한다.", "n": 2, "d": ["천일염", "염장", "고온다습"]}, {"w": "순창", "p": "(명사)", "cat": "noun", "m": "Сунчан (шар буурцагны паст алдартай тойрог)", "k": "전라북도의 한 군 (고추장으로 유명)", "s": "가족과 함께 순창의 전통 장 마을을 둘러보았다.", "n": 3, "d": ["천일염", "염장", "고온다습"]}, {"w": "장독", "p": "(명사)", "cat": "noun", "m": "данх, шавар сав (соус, паст хадгалдаг)", "k": "간장, 된장 등을 담아 두는 항아리", "s": "마당에 놓인 장독에서 된장이 익어 가고 있다.", "n": 1, "d": ["염장", "고온다습", "한랭건조"]}, {"w": "장독", "p": "(명사)", "cat": "noun", "m": "данх, шавар сав (соус, паст хадгалдаг)", "k": "간장, 된장 등을 담아 두는 항아리", "s": "할머니는 장독을 햇볕에 두어 장맛을 좋게 했다.", "n": 2, "d": ["염장", "고온다습", "한랭건조"]}, {"w": "장독", "p": "(명사)", "cat": "noun", "m": "данх, шавар сав (соус, паст хадгалдаг)", "k": "간장, 된장 등을 담아 두는 항아리", "s": "장독 뚜껑을 열자 구수한 냄새가 풍겼다.", "n": 3, "d": ["염장", "고온다습", "한랭건조"]}, {"w": "찹쌀", "p": "(명사)", "cat": "noun", "m": "наалдамхай будаа", "k": "찰기가 있는 쌀", "s": "찹쌀로 떡을 만들면 쫄깃한 식감이 난다.", "n": 1, "d": ["고온다습", "한랭건조", "피서지"]}, {"w": "찹쌀", "p": "(명사)", "cat": "noun", "m": "наалдамхай будаа", "k": "찰기가 있는 쌀", "s": "찹쌀을 넣어 죽을 끓이니 더 부드러웠다.", "n": 2, "d": ["고온다습", "한랭건조", "피서지"]}, {"w": "찹쌀", "p": "(명사)", "cat": "noun", "m": "наалдамхай будаа", "k": "찰기가 있는 쌀", "s": "명절에는 찹쌀로 만든 음식을 즐겨 먹는다.", "n": 3, "d": ["고온다습", "한랭건조", "피서지"]}, {"w": "메주", "p": "(명사)", "cat": "noun", "m": "шар буурцагны исгэсэн бөөн (соус хийдэг)", "k": "된장, 간장을 만드는 콩 덩어리", "s": "메주를 띄워야 맛있는 된장을 만들 수 있다.", "n": 1, "d": ["한랭건조", "피서지", "여윳돈"]}, {"w": "메주", "p": "(명사)", "cat": "noun", "m": "шар буурцагны исгэсэн бөөн (соус хийдэг)", "k": "된장, 간장을 만드는 콩 덩어리", "s": "처마 밑에 메주를 매달아 발효시켰다.", "n": 2, "d": ["한랭건조", "피서지", "여윳돈"]}, {"w": "메주", "p": "(명사)", "cat": "noun", "m": "шар буурцагны исгэсэн бөөн (соус хийдэг)", "k": "된장, 간장을 만드는 콩 덩어리", "s": "메주 냄새가 구수하게 온 집안에 퍼졌다.", "n": 3, "d": ["한랭건조", "피서지", "여윳돈"]}, {"w": "발효", "p": "(명사)", "cat": "noun", "m": "исгэх, ферментаци", "k": "미생물에 의해 유기물이 분해되는 작용", "s": "김치는 발효 과정을 거쳐 깊은 맛을 낸다.", "n": 1, "d": ["피서지", "여윳돈", "평수"]}, {"w": "발효", "p": "(명사)", "cat": "noun", "m": "исгэх, ферментаци", "k": "미생물에 의해 유기물이 분해되는 작용", "s": "발효 식품은 건강에 좋다고 알려져 있다.", "n": 2, "d": ["피서지", "여윳돈", "평수"]}, {"w": "발효", "p": "(명사)", "cat": "noun", "m": "исгэх, ферментаци", "k": "미생물에 의해 유기물이 분해되는 작용", "s": "온도에 따라 발효 속도가 달라진다.", "n": 3, "d": ["피서지", "여윳돈", "평수"]}, {"w": "차별화되다", "p": "(동사)", "cat": "verb", "m": "ялгарах, бусдаас онцгойрох", "k": "다른 것과 구별되게 되다", "s": "독특한 디자인으로 다른 제품과 차별화되었다.", "n": 1, "d": ["산전수전을 다 겪다", "피땀을 흘리다", "확충하다"]}, {"w": "차별화되다", "p": "(동사)", "cat": "verb", "m": "ялгарах, бусдаас онцгойрох", "k": "다른 것과 구별되게 되다", "s": "차별화된 서비스로 고객의 마음을 사로잡았다.", "n": 2, "d": ["산전수전을 다 겪다", "피땀을 흘리다", "확충하다"]}, {"w": "차별화되다", "p": "(동사)", "cat": "verb", "m": "ялгарах, бусдаас онцгойрох", "k": "다른 것과 구별되게 되다", "s": "경쟁에서 살아남으려면 차별화되는 전략이 필요하다.", "n": 3, "d": ["산전수전을 다 겪다", "피땀을 흘리다", "확충하다"]}, {"w": "광활하다", "p": "(형용사)", "cat": "adj", "m": "уудам, өргөн уужим", "k": "매우 넓고 탁 트이다", "s": "광활한 초원을 보니 가슴이 탁 트이는 기분이었다.", "n": 1, "d": ["흐드러지다", "흉악하다", "즐비하다"]}, {"w": "광활하다", "p": "(형용사)", "cat": "adj", "m": "уудам, өргөн уужим", "k": "매우 넓고 탁 트이다", "s": "끝없이 광활한 바다 앞에서 사진을 찍었다.", "n": 2, "d": ["흐드러지다", "흉악하다", "즐비하다"]}, {"w": "광활하다", "p": "(형용사)", "cat": "adj", "m": "уудам, өргөн уужим", "k": "매우 넓고 탁 트이다", "s": "광활한 평야에 황금빛 벼가 물결치고 있었다.", "n": 3, "d": ["흐드러지다", "흉악하다", "즐비하다"]}, {"w": "산란", "p": "(명사)", "cat": "noun", "m": "өндөглөх, түрс шахах", "k": "알을 낳음", "s": "연어는 산란을 위해 강을 거슬러 올라간다.", "n": 1, "d": ["한양도성", "도보", "열풍"]}, {"w": "산란", "p": "(명사)", "cat": "noun", "m": "өндөглөх, түрс шахах", "k": "알을 낳음", "s": "봄이 되면 개구리의 산란이 시작된다.", "n": 2, "d": ["한양도성", "도보", "열풍"]}, {"w": "산란", "p": "(명사)", "cat": "noun", "m": "өндөглөх, түрс шахах", "k": "알을 낳음", "s": "산란 시기에는 어획을 금지하여 자원을 보호한다.", "n": 3, "d": ["한양도성", "도보", "열풍"]}, {"w": "천일염", "p": "(명사)", "cat": "noun", "m": "нарны давс (далайн усыг нарлуулж хийсэн)", "k": "바닷물을 햇볕에 말려 만든 소금", "s": "천일염은 미네랄이 풍부해 건강에 좋다.", "n": 1, "d": ["도보", "열풍", "탐방로"]}, {"w": "천일염", "p": "(명사)", "cat": "noun", "m": "нарны давс (далайн усыг нарлуулж хийсэн)", "k": "바닷물을 햇볕에 말려 만든 소금", "s": "갯벌의 염전에서 천일염을 생산한다.", "n": 2, "d": ["도보", "열풍", "탐방로"]}, {"w": "천일염", "p": "(명사)", "cat": "noun", "m": "нарны давс (далайн усыг нарлуулж хийсэн)", "k": "바닷물을 햇볕에 말려 만든 소금", "s": "김장에는 천일염을 쓰는 것이 좋다고 한다.", "n": 3, "d": ["도보", "열풍", "탐방로"]}, {"w": "염장", "p": "(명사)", "cat": "noun", "m": "давслах, давсанд даршлах", "k": "소금에 절여 저장함", "s": "냉장고가 없던 시절에는 염장으로 생선을 보관했다.", "n": 1, "d": ["열풍", "탐방로", "백미"]}, {"w": "염장", "p": "(명사)", "cat": "noun", "m": "давслах, давсанд даршлах", "k": "소금에 절여 저장함", "s": "염장한 고등어는 짭짤한 맛이 일품이다.", "n": 2, "d": ["열풍", "탐방로", "백미"]}, {"w": "염장", "p": "(명사)", "cat": "noun", "m": "давслах, давсанд даршлах", "k": "소금에 절여 저장함", "s": "채소를 염장하면 오래 두고 먹을 수 있다.", "n": 3, "d": ["열풍", "탐방로", "백미"]}, {"w": "삼박자를 고루 갖추다", "p": "(관용구)", "cat": "verb", "m": "гурван нөхцлийг бүрэн хангах, бүх талаар төгс байх", "k": "세 가지 조건을 모두 갖추다", "s": "그 식당은 맛, 가격, 분위기의 삼박자를 고루 갖추었다.", "n": 1, "d": ["차별화되다", "깃들다", "동원되다"]}, {"w": "삼박자를 고루 갖추다", "p": "(관용구)", "cat": "verb", "m": "гурван нөхцлийг бүрэн хангах, бүх талаар төгс байх", "k": "세 가지 조건을 모두 갖추다", "s": "실력, 인성, 노력의 삼박자를 고루 갖추고 있는 선수다.", "n": 2, "d": ["차별화되다", "깃들다", "동원되다"]}, {"w": "삼박자를 고루 갖추다", "p": "(관용구)", "cat": "verb", "m": "гурван нөхцлийг бүрэн хангах, бүх талаар төгс байх", "k": "세 가지 조건을 모두 갖추다", "s": "좋은 여행지는 경치, 음식, 교통의 삼박자를 고루 갖추어야 한다.", "n": 3, "d": ["차별화되다", "깃들다", "동원되다"]}, {"w": "고온다습", "p": "(명사)", "cat": "noun", "m": "халуун чийглэг (цаг агаар)", "k": "온도가 높고 습기가 많음", "s": "여름철 고온다습한 날씨에는 음식이 쉽게 상한다.", "n": 1, "d": ["백미", "국보", "요충지"]}, {"w": "고온다습", "p": "(명사)", "cat": "noun", "m": "халуун чийглэг (цаг агаар)", "k": "온도가 높고 습기가 많음", "s": "고온다습한 기후는 곰팡이가 자라기 쉽다.", "n": 2, "d": ["백미", "국보", "요충지"]}, {"w": "고온다습", "p": "(명사)", "cat": "noun", "m": "халуун чийглэг (цаг агаар)", "k": "온도가 높고 습기가 많음", "s": "이 지역은 고온다습하여 열대 작물 재배에 적합하다.", "n": 3, "d": ["백미", "국보", "요충지"]}, {"w": "한랭건조", "p": "(명사)", "cat": "noun", "m": "хүйтэн хуурай (цаг агаар)", "k": "춥고 건조함", "s": "겨울에는 한랭건조한 바람이 불어 피부가 트기 쉽다.", "n": 1, "d": ["국보", "요충지", "인부"]}, {"w": "한랭건조", "p": "(명사)", "cat": "noun", "m": "хүйтэн хуурай (цаг агаар)", "k": "춥고 건조함", "s": "한랭건조한 날씨에는 산불에 특히 조심해야 한다.", "n": 2, "d": ["국보", "요충지", "인부"]}, {"w": "한랭건조", "p": "(명사)", "cat": "noun", "m": "хүйтэн хуурай (цаг агаар)", "k": "춥고 건조함", "s": "이 지역의 한랭건조한 기후 덕분에 과일이 달다.", "n": 3, "d": ["국보", "요충지", "인부"]}, {"w": "피서지", "p": "(명사)", "cat": "noun", "m": "зуны амралтын газар (халуунаас зугтах)", "k": "더위를 피해 쉬는 곳", "s": "여름이면 시원한 계곡이 인기 있는 피서지가 된다.", "n": 1, "d": ["요충지", "인부", "축성"]}, {"w": "피서지", "p": "(명사)", "cat": "noun", "m": "зуны амралтын газар (халуунаас зугтах)", "k": "더위를 피해 쉬는 곳", "s": "가족과 함께 바닷가 피서지로 휴가를 떠났다.", "n": 2, "d": ["요충지", "인부", "축성"]}, {"w": "피서지", "p": "(명사)", "cat": "noun", "m": "зуны амралтын газар (халуунаас зугтах)", "k": "더위를 피해 쉬는 곳", "s": "유명한 피서지는 성수기에 사람들로 붐빈다.", "n": 3, "d": ["요충지", "인부", "축성"]}, {"w": "여윳돈", "p": "(명사)", "cat": "noun", "m": "илүүдэл мөнгө, чөлөөтэй мөнгө", "k": "쓰고 남은 여유 있는 돈", "s": "여윳돈이 생기면 조금씩 저축하는 습관을 들였다.", "n": 1, "d": ["인부", "축성", "복원"]}, {"w": "여윳돈", "p": "(명사)", "cat": "noun", "m": "илүүдэл мөнгө, чөлөөтэй мөнгө", "k": "쓰고 남은 여유 있는 돈", "s": "여윳돈으로 평소 사고 싶던 책을 샀다.", "n": 2, "d": ["인부", "축성", "복원"]}, {"w": "여윳돈", "p": "(명사)", "cat": "noun", "m": "илүүдэл мөнгө, чөлөөтэй мөнгө", "k": "쓰고 남은 여유 있는 돈", "s": "여윳돈이 없어서 이번 여행은 미루기로 했다.", "n": 3, "d": ["인부", "축성", "복원"]}, {"w": "평수", "p": "(명사)", "cat": "noun", "m": "талбайн хэмжээ (пёнгээр илэрхийлсэн)", "k": "평으로 나타낸 넓이", "s": "집을 고를 때 평수와 위치를 함께 고려했다.", "n": 1, "d": ["축성", "복원", "육교식"]}, {"w": "평수", "p": "(명사)", "cat": "noun", "m": "талбайн хэмжээ (пёнгээр илэрхийлсэн)", "k": "평으로 나타낸 넓이", "s": "가족 수에 비해 평수가 작아 조금 좁게 느껴진다.", "n": 2, "d": ["축성", "복원", "육교식"]}, {"w": "평수", "p": "(명사)", "cat": "noun", "m": "талбайн хэмжээ (пёнгээр илэрхийлсэн)", "k": "평으로 나타낸 넓이", "s": "넓은 평수의 사무실로 이사하여 직원들이 만족했다.", "n": 3, "d": ["축성", "복원", "육교식"]}, {"w": "한양도성", "p": "(명사)", "cat": "noun", "m": "Хан-Ян хотын хэрэм (Сөүлийн эртний цайз)", "k": "조선 시대 서울을 둘러싼 성곽", "s": "한양도성을 따라 걸으면 서울 시내가 한눈에 보인다.", "n": 1, "d": ["복원", "육교식", "사시사철"]}, {"w": "한양도성", "p": "(명사)", "cat": "noun", "m": "Хан-Ян хотын хэрэм (Сөүлийн эртний цайз)", "k": "조선 시대 서울을 둘러싼 성곽", "s": "한양도성은 조선의 수도를 지키기 위해 쌓은 성이다.", "n": 2, "d": ["복원", "육교식", "사시사철"]}, {"w": "한양도성", "p": "(명사)", "cat": "noun", "m": "Хан-Ян хотын хэрэм (Сөүлийн эртний цайз)", "k": "조선 시대 서울을 둘러싼 성곽", "s": "주말마다 한양도성 둘레길을 걷는 사람들이 많다.", "n": 3, "d": ["복원", "육교식", "사시사철"]}, {"w": "깃들다", "p": "(동사)", "cat": "verb", "m": "оршин буух, шингэх, агуулагдах", "k": "어떤 곳에 머물거나 스며 있다", "s": "오래된 건물에는 옛사람들의 정성이 깃들어 있다.", "n": 1, "d": ["만끽하다", "부각되다", "만류하다"]}, {"w": "깃들다", "p": "(동사)", "cat": "verb", "m": "оршин буух, шингэх, агуулагдах", "k": "어떤 곳에 머물거나 스며 있다", "s": "이 노래에는 작곡가의 슬픔이 깃들어 있다.", "n": 2, "d": ["만끽하다", "부각되다", "만류하다"]}, {"w": "깃들다", "p": "(동사)", "cat": "verb", "m": "оршин буух, шингэх, агуулагдах", "k": "어떤 곳에 머물거나 스며 있다", "s": "산속 마을에는 고요한 평화가 깃들어 있었다.", "n": 3, "d": ["만끽하다", "부각되다", "만류하다"]}, {"w": "도보", "p": "(명사)", "cat": "noun", "m": "явган явах", "k": "걸어서 감", "s": "회사까지 도보로 십 분이면 도착할 수 있다.", "n": 1, "d": ["사시사철", "완주", "축조"]}, {"w": "도보", "p": "(명사)", "cat": "noun", "m": "явган явах", "k": "걸어서 감", "s": "도보 여행은 천천히 풍경을 즐길 수 있어 좋다.", "n": 2, "d": ["사시사철", "완주", "축조"]}, {"w": "도보", "p": "(명사)", "cat": "noun", "m": "явган явах", "k": "걸어서 감", "s": "가까운 거리는 도보로 이동하는 것이 건강에 좋다.", "n": 3, "d": ["사시사철", "완주", "축조"]}, {"w": "열풍", "p": "(명사)", "cat": "noun", "m": "хүчтэй чиг хандлага, моод; халуун салхи", "k": "매우 뜨거운 기운이나 유행", "s": "최근 건강식에 대한 열풍이 거세게 불고 있다.", "n": 1, "d": ["완주", "축조", "화순군"]}, {"w": "열풍", "p": "(명사)", "cat": "noun", "m": "хүчтэй чиг хандлага, моод; халуун салхи", "k": "매우 뜨거운 기운이나 유행", "s": "한류 열풍 덕분에 한국 문화에 대한 관심이 높아졌다.", "n": 2, "d": ["완주", "축조", "화순군"]}, {"w": "열풍", "p": "(명사)", "cat": "noun", "m": "хүчтэй чиг хандлага, моод; халуун салхи", "k": "매우 뜨거운 기운이나 유행", "s": "부동산 투자 열풍이 한동안 사회를 휩쓸었다.", "n": 3, "d": ["완주", "축조", "화순군"]}, {"w": "탐방로", "p": "(명사)", "cat": "noun", "m": "аялах зам, судлах зам (явган)", "k": "둘러보며 걷는 길", "s": "국립공원에는 다양한 탐방로가 잘 정비되어 있다.", "n": 1, "d": ["축조", "화순군", "천불동"]}, {"w": "탐방로", "p": "(명사)", "cat": "noun", "m": "аялах зам, судлах зам (явган)", "k": "둘러보며 걷는 길", "s": "초보자를 위한 짧은 탐방로부터 걸어 보기로 했다.", "n": 2, "d": ["축조", "화순군", "천불동"]}, {"w": "탐방로", "p": "(명사)", "cat": "noun", "m": "аялах зам, судлах зам (явган)", "k": "둘러보며 걷는 길", "s": "단풍철에는 탐방로마다 등산객으로 붐빈다.", "n": 3, "d": ["축조", "화순군", "천불동"]}, {"w": "백미", "p": "(명사)", "cat": "noun", "m": "оргил цэг, хамгийн шилдэг нь", "k": "여럿 중 가장 뛰어난 것", "s": "이 영화의 백미는 마지막 반전 장면이다.", "n": 1, "d": ["화순군", "천불동", "와불"]}, {"w": "백미", "p": "(명사)", "cat": "noun", "m": "оргил цэг, хамгийн шилдэг нь", "k": "여럿 중 가장 뛰어난 것", "s": "가을 단풍은 이 산행의 백미라고 할 수 있다.", "n": 2, "d": ["화순군", "천불동", "와불"]}, {"w": "백미", "p": "(명사)", "cat": "noun", "m": "оргил цэг, хамгийн шилдэг нь", "k": "여럿 중 가장 뛰어난 것", "s": "콘서트의 백미는 앙코르 무대였다.", "n": 3, "d": ["화순군", "천불동", "와불"]}, {"w": "꼬불꼬불", "p": "(부사)", "cat": "adv", "m": "мушгиа, тахир тухир", "k": "이리저리 구부러진 모양", "s": "산길이 꼬불꼬불하여 운전하기가 쉽지 않았다.", "n": 1, "d": ["켜켜이", "삼삼오오", "고스란히"]}, {"w": "꼬불꼬불", "p": "(부사)", "cat": "adv", "m": "мушгиа, тахир тухир", "k": "이리저리 구부러진 모양", "s": "꼬불꼬불한 골목을 지나자 작은 카페가 나타났다.", "n": 2, "d": ["켜켜이", "삼삼오오", "고스란히"]}, {"w": "꼬불꼬불", "p": "(부사)", "cat": "adv", "m": "мушгиа, тахир тухир", "k": "이리저리 구부러진 모양", "s": "강물이 꼬불꼬불 흐르며 들판을 가로질렀다.", "n": 3, "d": ["켜켜이", "삼삼오오", "고스란히"]}, {"w": "국보", "p": "(명사)", "cat": "noun", "m": "үндэсний эрдэнэ", "k": "나라의 보물", "s": "숭례문은 대한민국 국보로 지정되어 있다.", "n": 1, "d": ["와불", "절터", "일주문"]}, {"w": "국보", "p": "(명사)", "cat": "noun", "m": "үндэсний эрдэнэ", "k": "나라의 보물", "s": "이 그림은 역사적 가치가 높아 국보로 보존된다.", "n": 2, "d": ["와불", "절터", "일주문"]}, {"w": "국보", "p": "(명사)", "cat": "noun", "m": "үндэсний эрдэнэ", "k": "나라의 보물", "s": "국보를 관람하려면 사진 촬영 규칙을 지켜야 한다.", "n": 3, "d": ["와불", "절터", "일주문"]}, {"w": "요충지", "p": "(명사)", "cat": "noun", "m": "стратегийн чухал газар", "k": "군사적, 지리적으로 중요한 곳", "s": "이 성은 예부터 군사적 요충지였다.", "n": 1, "d": ["절터", "일주문", "법의"]}, {"w": "요충지", "p": "(명사)", "cat": "noun", "m": "стратегийн чухал газар", "k": "군사적, 지리적으로 중요한 곳", "s": "두 강이 만나는 요충지에 도시가 발달했다.", "n": 2, "d": ["절터", "일주문", "법의"]}, {"w": "요충지", "p": "(명사)", "cat": "noun", "m": "стратегийн чухал газар", "k": "군사적, 지리적으로 중요한 곳", "s": "교통의 요충지여서 물류 기지로 적합하다.", "n": 3, "d": ["절터", "일주문", "법의"]}, {"w": "인부", "p": "(명사)", "cat": "noun", "m": "ажилчин, хөлсний ажилтан", "k": "막일을 하는 사람", "s": "공사 현장에서 인부들이 땀 흘려 일하고 있다.", "n": 1, "d": ["일주문", "법의", "자락"]}, {"w": "인부", "p": "(명사)", "cat": "noun", "m": "ажилчин, хөлсний ажилтан", "k": "막일을 하는 사람", "s": "옛날에는 성을 쌓는 데 많은 인부가 동원되었다.", "n": 2, "d": ["일주문", "법의", "자락"]}, {"w": "인부", "p": "(명사)", "cat": "noun", "m": "ажилчин, хөлсний ажилтан", "k": "막일을 하는 사람", "s": "인부들의 노고 덕분에 다리가 완성되었다.", "n": 3, "d": ["일주문", "법의", "자락"]}, {"w": "동원되다", "p": "(동사)", "cat": "verb", "m": "дайчлагдах, татан оролцуулагдах", "k": "어떤 일에 모이거나 쓰이다", "s": "행사 준비에 많은 자원봉사자가 동원되었다.", "n": 1, "d": ["확충하다", "악용되다", "조성하다"]}, {"w": "동원되다", "p": "(동사)", "cat": "verb", "m": "дайчлагдах, татан оролцуулагдах", "k": "어떤 일에 모이거나 쓰이다", "s": "재난 현장에 군인과 소방관이 동원되었다.", "n": 2, "d": ["확충하다", "악용되다", "조성하다"]}, {"w": "동원되다", "p": "(동사)", "cat": "verb", "m": "дайчлагдах, татан оролцуулагдах", "k": "어떤 일에 모이거나 쓰이다", "s": "성을 쌓는 데 수많은 백성이 동원되었다.", "n": 3, "d": ["확충하다", "악용되다", "조성하다"]}, {"w": "감안하다", "p": "(동사)", "cat": "verb", "m": "харгалзан үзэх, тооцох", "k": "여러 사정을 고려하다", "s": "날씨를 감안하여 일정을 하루 앞당겼다.", "n": 1, "d": ["악용되다", "조성하다", "차별화되다"]}, {"w": "감안하다", "p": "(동사)", "cat": "verb", "m": "харгалзан үзэх, тооцох", "k": "여러 사정을 고려하다", "s": "그의 어려운 형편을 감안해 비용을 깎아 주었다.", "n": 2, "d": ["악용되다", "조성하다", "차별화되다"]}, {"w": "감안하다", "p": "(동사)", "cat": "verb", "m": "харгалзан үзэх, тооцох", "k": "여러 사정을 고려하다", "s": "초보자임을 감안하면 꽤 잘한 편이다.", "n": 3, "d": ["악용되다", "조성하다", "차별화되다"]}, {"w": "축성", "p": "(명사)", "cat": "noun", "m": "цайз барих (үйл явц)", "k": "성을 쌓음", "s": "축성에는 오랜 시간과 많은 인력이 필요했다.", "n": 1, "d": ["불탑", "소꿉장난", "전경"]}, {"w": "축성", "p": "(명사)", "cat": "noun", "m": "цайз барих (үйл явц)", "k": "성을 쌓음", "s": "적의 침입을 막기 위해 산 위에 축성을 했다.", "n": 2, "d": ["불탑", "소꿉장난", "전경"]}, {"w": "축성", "p": "(명사)", "cat": "noun", "m": "цайз барих (үйл явц)", "k": "성을 쌓음", "s": "이 성의 축성 기술은 당시로서는 매우 뛰어났다.", "n": 3, "d": ["불탑", "소꿉장난", "전경"]}, {"w": "복원", "p": "(명사)", "cat": "noun", "m": "нөхөн сэргээх, сэргээлт", "k": "원래 모습으로 되돌림", "s": "화재로 소실된 문화재의 복원 작업이 진행 중이다.", "n": 1, "d": ["소꿉장난", "전경", "산해진미"]}, {"w": "복원", "p": "(명사)", "cat": "noun", "m": "нөхөн сэргээх, сэргээлт", "k": "원래 모습으로 되돌림", "s": "옛 모습 그대로 다리를 복원하기로 결정했다.", "n": 2, "d": ["소꿉장난", "전경", "산해진미"]}, {"w": "복원", "p": "(명사)", "cat": "noun", "m": "нөхөн сэргээх, сэргээлт", "k": "원래 모습으로 되돌림", "s": "복원을 마친 궁궐이 다시 시민에게 공개되었다.", "n": 3, "d": ["소꿉장난", "전경", "산해진미"]}, {"w": "헐리다", "p": "(동사)", "cat": "verb", "m": "нурах, нураагдах", "k": "건물 등이 무너뜨려지다", "s": "오래된 건물이 재개발로 인해 헐리게 되었다.", "n": 1, "d": ["삼박자를 고루 갖추다", "깃들다", "동원되다"]}, {"w": "헐리다", "p": "(동사)", "cat": "verb", "m": "нурах, нураагдах", "k": "건물 등이 무너뜨려지다", "s": "낡은 담장이 헐리고 새 울타리가 세워졌다.", "n": 2, "d": ["삼박자를 고루 갖추다", "깃들다", "동원되다"]}, {"w": "헐리다", "p": "(동사)", "cat": "verb", "m": "нурах, нураагдах", "k": "건물 등이 무너뜨려지다", "s": "추억이 깃든 학교가 헐리게 되어 마음이 아팠다.", "n": 3, "d": ["삼박자를 고루 갖추다", "깃들다", "동원되다"]}, {"w": "육교식", "p": "(명사)", "cat": "noun", "m": "гүүрэн хэлбэрийн, дээгүүр гарах хэлбэр", "k": "육교처럼 위로 지나가는 방식", "s": "이 구간은 육교식 통로로 안전하게 길을 건널 수 있다.", "n": 1, "d": ["산해진미", "오름", "들풀"]}, {"w": "육교식", "p": "(명사)", "cat": "noun", "m": "гүүрэн хэлбэрийн, дээгүүр гарах хэлбэр", "k": "육교처럼 위로 지나가는 방식", "s": "육교식 구조로 도로 위를 가로질러 연결했다.", "n": 2, "d": ["산해진미", "오름", "들풀"]}, {"w": "육교식", "p": "(명사)", "cat": "noun", "m": "гүүрэн хэлбэрийн, дээгүүр гарах хэлбэр", "k": "육교처럼 위로 지나가는 방식", "s": "육교식 산책로에서 도시 풍경을 내려다보았다.", "n": 3, "d": ["산해진미", "오름", "들풀"]}, {"w": "고스란히", "p": "(부사)", "cat": "adv", "m": "бүрэн бүтэн, хэвээрээ, бүхэлд нь", "k": "그대로 온전히", "s": "옛 모습이 고스란히 남아 있는 마을을 둘러보았다.", "n": 1, "d": ["꼬불꼬불", "풀풀", "켜켜이"]}, {"w": "고스란히", "p": "(부사)", "cat": "adv", "m": "бүрэн бүтэн, хэвээрээ, бүхэлд нь", "k": "그대로 온전히", "s": "그동안의 노력이 결과에 고스란히 드러났다.", "n": 2, "d": ["꼬불꼬불", "풀풀", "켜켜이"]}, {"w": "고스란히", "p": "(부사)", "cat": "adv", "m": "бүрэн бүтэн, хэвээрээ, бүхэлд нь", "k": "그대로 온전히", "s": "할머니의 손맛이 이 음식에 고스란히 담겨 있다.", "n": 3, "d": ["꼬불꼬불", "풀풀", "켜켜이"]}, {"w": "풀풀", "p": "(부사)", "cat": "adv", "m": "савсан, тарж (үнэр, тоос савсах)", "k": "냄새나 가루가 날리는 모양", "s": "빵집에서 고소한 냄새가 풀풀 풍겨 나왔다.", "n": 1, "d": ["고스란히", "켜켜이", "삼삼오오"]}, {"w": "풀풀", "p": "(부사)", "cat": "adv", "m": "савсан, тарж (үнэр, тоос савсах)", "k": "냄새나 가루가 날리는 모양", "s": "마른 길에서 흙먼지가 풀풀 날렸다.", "n": 2, "d": ["고스란히", "켜켜이", "삼삼오오"]}, {"w": "풀풀", "p": "(부사)", "cat": "adv", "m": "савсан, тарж (үнэр, тоос савсах)", "k": "냄새나 가루가 날리는 모양", "s": "국밥집에서는 구수한 냄새가 풀풀 났다.", "n": 3, "d": ["고스란히", "켜켜이", "삼삼오오"]}, {"w": "풍기다", "p": "(동사)", "cat": "verb", "m": "үнэртэх, ялгаруулах (үнэр, уур амьсгал)", "k": "냄새나 분위기를 내다", "s": "부엌에서 맛있는 냄새가 풍기고 있었다.", "n": 1, "d": ["헐리다", "축조되다", "만끽하다"]}, {"w": "풍기다", "p": "(동사)", "cat": "verb", "m": "үнэртэх, ялгаруулах (үнэр, уур амьсгал)", "k": "냄새나 분위기를 내다", "s": "그는 어딘가 모르게 예술가다운 분위기를 풍기고 있다.", "n": 2, "d": ["헐리다", "축조되다", "만끽하다"]}, {"w": "풍기다", "p": "(동사)", "cat": "verb", "m": "үнэртэх, ялгаруулах (үнэр, уур амьсгал)", "k": "냄새나 분위기를 내다", "s": "오래된 책에서 특유의 향이 풍기는 듯했다.", "n": 3, "d": ["헐리다", "축조되다", "만끽하다"]}, {"w": "사시사철", "p": "(명사)", "cat": "noun", "m": "дөрвөн улирлын турш, жилийн турш", "k": "봄, 여름, 가을, 겨울 내내", "s": "이곳은 사시사철 관광객의 발길이 끊이지 않는다.", "n": 1, "d": ["시장성", "강력계", "형사"]}, {"w": "사시사철", "p": "(명사)", "cat": "noun", "m": "дөрвөн улирлын турш, жилийн турш", "k": "봄, 여름, 가을, 겨울 내내", "s": "사시사철 푸른 소나무가 마을을 지키고 있다.", "n": 2, "d": ["시장성", "강력계", "형사"]}, {"w": "사시사철", "p": "(명사)", "cat": "noun", "m": "дөрвөн улирлын турш, жилийн турш", "k": "봄, 여름, 가을, 겨울 내내", "s": "그 온천은 사시사철 따뜻한 물이 솟아난다.", "n": 3, "d": ["시장성", "강력계", "형사"]}, {"w": "완주", "p": "(명사)", "cat": "noun", "m": "Ванжу тойрог (Жолла-Пукдо); бас: эцэс хүртэл гүйж дуусгах", "k": "전라북도의 한 군 / 끝까지 다 달림", "s": "완주는 전라북도에 있는 자연이 아름다운 고장이다.", "n": 1, "d": ["강력계", "형사", "선착순"]}, {"w": "완주", "p": "(명사)", "cat": "noun", "m": "Ванжу тойрог (Жолла-Пукдо); бас: эцэс хүртэл гүйж дуусгах", "k": "전라북도의 한 군 / 끝까지 다 달림", "s": "그는 마라톤을 완주하고 큰 성취감을 느꼈다.", "n": 2, "d": ["강력계", "형사", "선착순"]}, {"w": "완주", "p": "(명사)", "cat": "noun", "m": "Ванжу тойрог (Жолла-Пукдо); бас: эцэс хүртэл гүйж дуусгах", "k": "전라북도의 한 군 / 끝까지 다 달림", "s": "완주 지역에는 유명한 사찰과 산이 많다.", "n": 3, "d": ["강력계", "형사", "선착순"]}, {"w": "축조되다", "p": "(동사)", "cat": "verb", "m": "босгогдох, баригдах (барилга, хэрэм)", "k": "쌓아서 만들어지다", "s": "이 성은 수백 년 전에 축조된 것이다.", "n": 1, "d": ["부각되다", "만류하다", "헤매다"]}, {"w": "축조되다", "p": "(동사)", "cat": "verb", "m": "босгогдох, баригдах (барилга, хэрэм)", "k": "쌓아서 만들어지다", "s": "강을 따라 긴 둑이 축조되었다.", "n": 2, "d": ["부각되다", "만류하다", "헤매다"]}, {"w": "축조되다", "p": "(동사)", "cat": "verb", "m": "босгогдох, баригдах (барилга, хэрэм)", "k": "쌓아서 만들어지다", "s": "견고하게 축조된 다리는 오랜 세월을 견뎠다.", "n": 3, "d": ["부각되다", "만류하다", "헤매다"]}, {"w": "축조", "p": "(명사)", "cat": "noun", "m": "барьж босгох, барилга байгуулалт", "k": "쌓아 만듦", "s": "성의 축조에는 수많은 사람이 참여했다.", "n": 1, "d": ["선착순", "군데", "문전성시"]}, {"w": "축조", "p": "(명사)", "cat": "noun", "m": "барьж босгох, барилга байгуулалт", "k": "쌓아 만듦", "s": "댐의 축조로 홍수 피해를 줄일 수 있었다.", "n": 2, "d": ["선착순", "군데", "문전성시"]}, {"w": "축조", "p": "(명사)", "cat": "noun", "m": "барьж босгох, барилга байгуулалт", "k": "쌓아 만듦", "s": "정교한 축조 기술이 건축물의 가치를 높인다.", "n": 3, "d": ["선착순", "군데", "문전성시"]}, {"w": "화순군", "p": "(명사)", "cat": "noun", "m": "Хвасун тойрог (Жолланам-До)", "k": "전라남도의 한 군", "s": "화순군에는 천 개의 불상이 있는 천불동이 유명하다.", "n": 1, "d": ["군데", "문전성시", "방방곡곡"]}, {"w": "화순군", "p": "(명사)", "cat": "noun", "m": "Хвасун тойрог (Жолланам-До)", "k": "전라남도의 한 군", "s": "화순군은 고인돌 유적으로도 잘 알려져 있다.", "n": 2, "d": ["군데", "문전성시", "방방곡곡"]}, {"w": "화순군", "p": "(명사)", "cat": "noun", "m": "Хвасун тойрог (Жолланам-До)", "k": "전라남도의 한 군", "s": "가족과 함께 화순군의 사찰을 방문했다.", "n": 3, "d": ["군데", "문전성시", "방방곡곡"]}, {"w": "천불동", "p": "(명사)", "cat": "noun", "m": "Мянган бурхадын хөндий", "k": "천 개의 불상이 있는 골짜기", "s": "화순 운주사의 천불동에는 수많은 불상이 늘어서 있다.", "n": 1, "d": ["문전성시", "방방곡곡", "유유자적"]}, {"w": "천불동", "p": "(명사)", "cat": "noun", "m": "Мянган бурхадын хөндий", "k": "천 개의 불상이 있는 골짜기", "s": "천불동을 거닐며 옛사람들의 신앙심을 느꼈다.", "n": 2, "d": ["문전성시", "방방곡곡", "유유자적"]}, {"w": "천불동", "p": "(명사)", "cat": "noun", "m": "Мянган бурхадын хөндий", "k": "천 개의 불상이 있는 골짜기", "s": "천불동의 독특한 불상들은 보는 이를 신비롭게 한다.", "n": 3, "d": ["문전성시", "방방곡곡", "유유자적"]}, {"w": "켜켜이", "p": "(부사)", "cat": "adv", "m": "давхар давхраар, давхарлан", "k": "여러 겹으로", "s": "시루떡은 팥과 쌀가루를 켜켜이 쌓아 만든다.", "n": 1, "d": ["고스란히", "풀풀", "삼삼오오"]}, {"w": "켜켜이", "p": "(부사)", "cat": "adv", "m": "давхар давхраар, давхарлан", "k": "여러 겹으로", "s": "세월의 흔적이 벽에 켜켜이 쌓여 있었다.", "n": 2, "d": ["고스란히", "풀풀", "삼삼오오"]}, {"w": "켜켜이", "p": "(부사)", "cat": "adv", "m": "давхар давхраар, давхарлан", "k": "여러 겹으로", "s": "낙엽이 켜켜이 쌓인 숲길을 걸었다.", "n": 3, "d": ["고스란히", "풀풀", "삼삼오오"]}, {"w": "와불", "p": "(명사)", "cat": "noun", "m": "хэвтэж буй Будда хөрөг", "k": "누워 있는 불상", "s": "운주사에는 거대한 와불이 누워 있다.", "n": 1, "d": ["유유자적", "점입가경", "안배"]}, {"w": "와불", "p": "(명사)", "cat": "noun", "m": "хэвтэж буй Будда хөрөг", "k": "누워 있는 불상", "s": "와불은 부처가 열반에 든 모습을 표현한 것이다.", "n": 2, "d": ["유유자적", "점입가경", "안배"]}, {"w": "와불", "p": "(명사)", "cat": "noun", "m": "хэвтэж буй Будда хөрөг", "k": "누워 있는 불상", "s": "산비탈에 새겨진 와불이 인상적이었다.", "n": 3, "d": ["유유자적", "점입가경", "안배"]}, {"w": "절터", "p": "(명사)", "cat": "noun", "m": "сүмийн суурь, сүмийн үлдэгдэл", "k": "절이 있던 자리", "s": "산속에서 옛 절터의 흔적을 발견했다.", "n": 1, "d": ["점입가경", "안배", "맵시"]}, {"w": "절터", "p": "(명사)", "cat": "noun", "m": "сүмийн суурь, сүмийн үлдэгдэл", "k": "절이 있던 자리", "s": "절터에는 무너진 석탑만이 남아 있었다.", "n": 2, "d": ["점입가경", "안배", "맵시"]}, {"w": "절터", "p": "(명사)", "cat": "noun", "m": "сүмийн суурь, сүмийн үлдэгдэл", "k": "절이 있던 자리", "s": "발굴 조사를 통해 천 년 전 절터가 드러났다.", "n": 3, "d": ["점입가경", "안배", "맵시"]}, {"w": "일주문", "p": "(명사)", "cat": "noun", "m": "сүмийн орох хаалга (нэг баганат)", "k": "절 입구의 기둥 하나로 된 문", "s": "일주문을 지나자 고요한 사찰의 풍경이 펼쳐졌다.", "n": 1, "d": ["안배", "맵시", "덤"]}, {"w": "일주문", "p": "(명사)", "cat": "noun", "m": "сүмийн орох хаалга (нэг баганат)", "k": "절 입구의 기둥 하나로 된 문", "s": "단청이 아름다운 일주문이 방문객을 맞이했다.", "n": 2, "d": ["안배", "맵시", "덤"]}, {"w": "일주문", "p": "(명사)", "cat": "noun", "m": "сүмийн орох хаалга (нэг баганат)", "k": "절 입구의 기둥 하나로 된 문", "s": "일주문은 속세와 절의 경계를 나타낸다.", "n": 3, "d": ["안배", "맵시", "덤"]}, {"w": "법의", "p": "(명사)", "cat": "noun", "m": "ламын дээл, шашны хувцас", "k": "승려가 입는 옷", "s": "스님은 단정한 법의를 입고 예불을 올렸다.", "n": 1, "d": ["맵시", "덤", "회전식"]}, {"w": "법의", "p": "(명사)", "cat": "noun", "m": "ламын дээл, шашны хувцас", "k": "승려가 입는 옷", "s": "회색 법의를 입은 스님이 마당을 쓸고 있었다.", "n": 2, "d": ["맵시", "덤", "회전식"]}, {"w": "법의", "p": "(명사)", "cat": "noun", "m": "ламын дээл, шашны хувцас", "k": "승려가 입는 옷", "s": "법의는 욕심을 버린 수행자의 삶을 상징한다.", "n": 3, "d": ["맵시", "덤", "회전식"]}, {"w": "자락", "p": "(명사)", "cat": "noun", "m": "захан хормой, бэл (уулын), хаяа", "k": "옷이나 산 등의 끝부분", "s": "산자락에 자리 잡은 마을은 한 폭의 그림 같았다.", "n": 1, "d": ["덤", "회전식", "운치"]}, {"w": "자락", "p": "(명사)", "cat": "noun", "m": "захан хормой, бэл (уулын), хаяа", "k": "옷이나 산 등의 끝부분", "s": "치마 자락이 바람에 살랑살랑 날렸다.", "n": 2, "d": ["덤", "회전식", "운치"]}, {"w": "자락", "p": "(명사)", "cat": "noun", "m": "захан хормой, бэл (уулын), хаяа", "k": "옷이나 산 등의 끝부분", "s": "구름이 산 자락을 부드럽게 감싸고 있었다.", "n": 3, "d": ["덤", "회전식", "운치"]}, {"w": "불탑", "p": "(명사)", "cat": "noun", "m": "суварга, бурханы суварга", "k": "부처를 모신 탑", "s": "절 마당에는 오래된 불탑이 우뚝 서 있다.", "n": 1, "d": ["회전식", "운치", "근현대식"]}, {"w": "불탑", "p": "(명사)", "cat": "noun", "m": "суварга, бурханы суварга", "k": "부처를 모신 탑", "s": "정교하게 조각된 불탑이 문화재로 지정되었다.", "n": 2, "d": ["회전식", "운치", "근현대식"]}, {"w": "불탑", "p": "(명사)", "cat": "noun", "m": "суварга, бурханы суварга", "k": "부처를 모신 탑", "s": "불탑 앞에서 두 손을 모아 소원을 빌었다.", "n": 3, "d": ["회전식", "운치", "근현대식"]}, {"w": "소꿉장난", "p": "(명사)", "cat": "noun", "m": "хүүхдийн тоглоом (гэр аж ахуйн дүр); өчүүхэн зүйл", "k": "아이들이 살림하는 흉내를 내는 놀이", "s": "어릴 적 친구들과 소꿉장난을 하며 놀던 기억이 난다.", "n": 1, "d": ["운치", "근현대식", "전라북도"]}, {"w": "소꿉장난", "p": "(명사)", "cat": "noun", "m": "хүүхдийн тоглоом (гэр аж ахуйн дүр); өчүүхэн зүйл", "k": "아이들이 살림하는 흉내를 내는 놀이", "s": "그들의 다툼은 마치 소꿉장난처럼 사소했다.", "n": 2, "d": ["운치", "근현대식", "전라북도"]}, {"w": "소꿉장난", "p": "(명사)", "cat": "noun", "m": "хүүхдийн тоглоом (гэр аж ахуйн дүр); өчүүхэн зүйл", "k": "아이들이 살림하는 흉내를 내는 놀이", "s": "아이들이 모래밭에서 소꿉장난에 푹 빠져 있었다.", "n": 3, "d": ["운치", "근현대식", "전라북도"]}, {"w": "전경", "p": "(명사)", "cat": "noun", "m": "бүрэн дүр зураг, ерөнхий үзэмж", "k": "전체의 경치", "s": "전망대에 오르니 도시의 전경이 한눈에 들어왔다.", "n": 1, "d": ["근현대식", "전라북도", "순창"]}, {"w": "전경", "p": "(명사)", "cat": "noun", "m": "бүрэн дүр зураг, ерөнхий үзэмж", "k": "전체의 경치", "s": "산 정상에서 바라본 마을의 전경이 아름다웠다.", "n": 2, "d": ["근현대식", "전라북도", "순창"]}, {"w": "전경", "p": "(명사)", "cat": "noun", "m": "бүрэн дүр зураг, ерөнхий үзэмж", "k": "전체의 경치", "s": "사진에 항구의 전경을 고스란히 담았다.", "n": 3, "d": ["근현대식", "전라북도", "순창"]}, {"w": "알차다", "p": "(형용사)", "cat": "adj", "m": "агуулга баялаг, дүүрэн, ач холбогдолтой", "k": "속이 꽉 차고 실속 있다", "s": "짧은 여행이었지만 일정이 알차서 만족스러웠다.", "n": 1, "d": ["광활하다", "흐드러지다", "흉악하다"]}, {"w": "알차다", "p": "(형용사)", "cat": "adj", "m": "агуулга баялаг, дүүрэн, ач холбогдолтой", "k": "속이 꽉 차고 실속 있다", "s": "강의가 알차서 많은 것을 배울 수 있었다.", "n": 2, "d": ["광활하다", "흐드러지다", "흉악하다"]}, {"w": "알차다", "p": "(형용사)", "cat": "adj", "m": "агуулга баялаг, дүүрэн, ач холбогдолтой", "k": "속이 꽉 차고 실속 있다", "s": "작지만 알차게 꾸민 가게가 손님들에게 사랑받는다.", "n": 3, "d": ["광활하다", "흐드러지다", "흉악하다"]}, {"w": "흐드러지다", "p": "(형용사)", "cat": "adj", "m": "дэлгэрэн цэцэглэх, бялхан дэлгэрэх", "k": "매우 탐스럽고 화려하게 피다", "s": "봄이 되자 벚꽃이 흐드러지게 피었다.", "n": 1, "d": ["알차다", "흉악하다", "즐비하다"]}, {"w": "흐드러지다", "p": "(형용사)", "cat": "adj", "m": "дэлгэрэн цэцэглэх, бялхан дэлгэрэх", "k": "매우 탐스럽고 화려하게 피다", "s": "꽃이 흐드러지게 핀 꽃밭에서 사진을 찍으며 봄을 즐겼다.", "n": 2, "d": ["알차다", "흉악하다", "즐비하다"]}, {"w": "흐드러지다", "p": "(형용사)", "cat": "adj", "m": "дэлгэрэн цэцэглэх, бялхан дэлгэрэх", "k": "매우 탐스럽고 화려하게 피다", "s": "가지마다 흐드러지게 핀 꽃이 장관을 이루었다.", "n": 3, "d": ["알차다", "흉악하다", "즐비하다"]}, {"w": "만끽하다", "p": "(동사)", "cat": "verb", "m": "дээд зэргээр эдлэх, ханатлаа эдлэх", "k": "마음껏 즐기다", "s": "휴가 동안 자유를 마음껏 만끽했다.", "n": 1, "d": ["감안하다", "헐리다", "풍기다"]}, {"w": "만끽하다", "p": "(동사)", "cat": "verb", "m": "дээд зэргээр эдлэх, ханатлаа эдлэх", "k": "마음껏 즐기다", "s": "정상에 올라 시원한 바람을 만끽했다.", "n": 2, "d": ["감안하다", "헐리다", "풍기다"]}, {"w": "만끽하다", "p": "(동사)", "cat": "verb", "m": "дээд зэргээр эдлэх, ханатлаа эдлэх", "k": "마음껏 즐기다", "s": "가족과 함께 여유로운 주말을 만끽했다.", "n": 3, "d": ["감안하다", "헐리다", "풍기다"]}, {"w": "산해진미", "p": "(명사)", "cat": "noun", "m": "уул далайн дээжис, элбэг идээ", "k": "산과 바다에서 나는 귀한 음식", "s": "잔칫상에는 산해진미가 가득 차려져 있었다.", "n": 1, "d": ["찹쌀", "메주", "발효"]}, {"w": "산해진미", "p": "(명사)", "cat": "noun", "m": "уул далайн дээжис, элбэг идээ", "k": "산과 바다에서 나는 귀한 음식", "s": "그 식당은 산해진미를 한 상에 맛볼 수 있어 유명하다.", "n": 2, "d": ["찹쌀", "메주", "발효"]}, {"w": "산해진미", "p": "(명사)", "cat": "noun", "m": "уул далайн дээжис, элбэг идээ", "k": "산과 바다에서 나는 귀한 음식", "s": "산해진미가 부럽지 않을 만큼 소박한 밥상이 정겨웠다.", "n": 3, "d": ["찹쌀", "메주", "발효"]}, {"w": "오름", "p": "(명사)", "cat": "noun", "m": "жижиг галт уулын толгод (Жэжү), гүвээ", "k": "제주의 작은 화산 언덕", "s": "제주의 오름에 올라 노을을 바라보았다.", "n": 1, "d": ["메주", "발효", "산란"]}, {"w": "오름", "p": "(명사)", "cat": "noun", "m": "жижиг галт уулын толгод (Жэжү), гүвээ", "k": "제주의 작은 화산 언덕", "s": "오름 정상에서는 섬 전체가 한눈에 보인다.", "n": 2, "d": ["메주", "발효", "산란"]}, {"w": "오름", "p": "(명사)", "cat": "noun", "m": "жижиг галт уулын толгод (Жэжү), гүвээ", "k": "제주의 작은 화산 언덕", "s": "푸른 들판 곳곳에 크고 작은 오름이 솟아 있다.", "n": 3, "d": ["메주", "발효", "산란"]}, {"w": "들풀", "p": "(명사)", "cat": "noun", "m": "хээрийн өвс, зэрлэг ургамал", "k": "들에 자라는 풀", "s": "들풀이 바람에 흔들리는 풍경이 평화로웠다.", "n": 1, "d": ["발효", "산란", "천일염"]}, {"w": "들풀", "p": "(명사)", "cat": "noun", "m": "хээрийн өвс, зэрлэг ургамал", "k": "들에 자라는 풀", "s": "이름 모를 들풀들이 길가에 가득 피어 있었다.", "n": 2, "d": ["발효", "산란", "천일염"]}, {"w": "들풀", "p": "(명사)", "cat": "noun", "m": "хээрийн өвс, зэрлэг ургамал", "k": "들에 자라는 풀", "s": "들풀처럼 강인하게 살아가는 사람들이 많다.", "n": 3, "d": ["발효", "산란", "천일염"]}, {"w": "염색", "p": "(명사)", "cat": "noun", "m": "будах, өнгө оруулах", "k": "천이나 머리에 물을 들임", "s": "전통 방식으로 천을 염색하는 체험을 했다.", "n": 1, "d": ["산란", "천일염", "염장"]}, {"w": "염색", "p": "(명사)", "cat": "noun", "m": "будах, өнгө оруулах", "k": "천이나 머리에 물을 들임", "s": "그녀는 머리를 밝은 색으로 염색했다.", "n": 2, "d": ["산란", "천일염", "염장"]}, {"w": "염색", "p": "(명사)", "cat": "noun", "m": "будах, өнгө оруулах", "k": "천이나 머리에 물을 들임", "s": "천연 재료로 염색한 옷은 색이 은은하다.", "n": 3, "d": ["산란", "천일염", "염장"]}, {"w": "시장성", "p": "(명사)", "cat": "noun", "m": "зах зээлийн боломж, борлогдох чадвар", "k": "시장에서 팔릴 가능성", "s": "새 제품의 시장성을 면밀히 분석했다.", "n": 1, "d": ["천일염", "염장", "고온다습"]}, {"w": "시장성", "p": "(명사)", "cat": "noun", "m": "зах зээлийн боломж, борлогдох чадвар", "k": "시장에서 팔릴 가능성", "s": "아무리 좋은 기술도 시장성이 없으면 성공하기 어렵다.", "n": 2, "d": ["천일염", "염장", "고온다습"]}, {"w": "시장성", "p": "(명사)", "cat": "noun", "m": "зах зээлийн боломж, борлогдох чадвар", "k": "시장에서 팔릴 가능성", "s": "시장성이 높은 상품을 우선 개발하기로 했다.", "n": 3, "d": ["천일염", "염장", "고온다습"]}, {"w": "부각되다", "p": "(동사)", "cat": "verb", "m": "тодрох, онцлогдох, илрэх", "k": "두드러지게 드러나다", "s": "환경 문제가 사회적 화두로 부각되었다.", "n": 1, "d": ["헤매다", "가시밭길을 가다", "고생문이 훤하다"]}, {"w": "부각되다", "p": "(동사)", "cat": "verb", "m": "тодрох, онцлогдох, илрэх", "k": "두드러지게 드러나다", "s": "이번 일로 그의 능력이 새롭게 부각되었다.", "n": 2, "d": ["헤매다", "가시밭길을 가다", "고생문이 훤하다"]}, {"w": "부각되다", "p": "(동사)", "cat": "verb", "m": "тодрох, онцлогдох, илрэх", "k": "두드러지게 드러나다", "s": "건강에 대한 관심이 높아지며 채식이 부각되고 있다.", "n": 3, "d": ["헤매다", "가시밭길을 가다", "고생문이 훤하다"]}, {"w": "만류하다", "p": "(동사)", "cat": "verb", "m": "болиулах, татах, зогсоохыг ятгах", "k": "못 하게 말리다", "s": "친구들이 만류했지만 그는 결국 회사를 그만두었다.", "n": 1, "d": ["가시밭길을 가다", "고생문이 훤하다", "눈칫밥을 먹다"]}, {"w": "만류하다", "p": "(동사)", "cat": "verb", "m": "болиулах, татах, зогсоохыг ятгах", "k": "못 하게 말리다", "s": "위험하다며 가족이 등반을 만류했다.", "n": 2, "d": ["가시밭길을 가다", "고생문이 훤하다", "눈칫밥을 먹다"]}, {"w": "만류하다", "p": "(동사)", "cat": "verb", "m": "болиулах, татах, зогсоохыг ятгах", "k": "못 하게 말리다", "s": "화가 난 그를 주변 사람들이 간신히 만류했다.", "n": 3, "d": ["가시밭길을 가다", "고생문이 훤하다", "눈칫밥을 먹다"]}, {"w": "전폭적", "p": "(관형사)", "cat": "det", "m": "бүрэн дүүрэн, бүх талын, цул", "k": "있는 힘을 다하는", "s": "부모님의 전폭적인 지지 덕분에 꿈을 이룰 수 있었다.", "n": 1, "d": ["강력계", "형사", "흉악하다"]}, {"w": "전폭적", "p": "(관형사)", "cat": "det", "m": "бүрэн дүүрэн, бүх талын, цул", "k": "있는 힘을 다하는", "s": "회사는 새 프로젝트에 전폭적인 투자를 결정했다.", "n": 2, "d": ["강력계", "형사", "흉악하다"]}, {"w": "전폭적", "p": "(관형사)", "cat": "det", "m": "бүрэн дүүрэн, бүх талын, цул", "k": "있는 힘을 다하는", "s": "관객들은 그의 무대에 전폭적인 성원을 보냈다.", "n": 3, "d": ["강력계", "형사", "흉악하다"]}, {"w": "강력계", "p": "(명사)", "cat": "noun", "m": "хүнд гэмт хэргийн тасаг (цагдаа)", "k": "강력 범죄를 담당하는 경찰 부서", "s": "강력계 형사들이 사건 현장에 출동했다.", "n": 1, "d": ["피서지", "여윳돈", "평수"]}, {"w": "강력계", "p": "(명사)", "cat": "noun", "m": "хүнд гэмт хэргийн тасаг (цагдаа)", "k": "강력 범죄를 담당하는 경찰 부서", "s": "그는 오랫동안 강력계에서 일한 베테랑 경찰이다.", "n": 2, "d": ["피서지", "여윳돈", "평수"]}, {"w": "강력계", "p": "(명사)", "cat": "noun", "m": "хүнд гэмт хэргийн тасаг (цагдаа)", "k": "강력 범죄를 담당하는 경찰 부서", "s": "강력계는 살인이나 강도 같은 중대 범죄를 수사한다.", "n": 3, "d": ["피서지", "여윳돈", "평수"]}, {"w": "형사", "p": "(명사)", "cat": "noun", "m": "мөрдөгч, эрүүгийн цагдаа", "k": "범죄를 수사하는 경찰", "s": "형사는 단서를 모아 범인을 추적했다.", "n": 1, "d": ["여윳돈", "평수", "한양도성"]}, {"w": "형사", "p": "(명사)", "cat": "noun", "m": "мөрдөгч, эрүүгийн цагдаа", "k": "범죄를 수사하는 경찰", "s": "베테랑 형사의 날카로운 관찰력이 사건을 해결했다.", "n": 2, "d": ["여윳돈", "평수", "한양도성"]}, {"w": "형사", "p": "(명사)", "cat": "noun", "m": "мөрдөгч, эрүүгийн цагдаа", "k": "범죄를 수사하는 경찰", "s": "형사들은 밤낮없이 잠복근무를 이어 갔다.", "n": 3, "d": ["여윳돈", "평수", "한양도성"]}, {"w": "흉악하다", "p": "(형용사)", "cat": "adj", "m": "харгис хэрцгий, аймшигтай", "k": "성질이 거칠고 사납다", "s": "흉악한 범죄를 막기 위해 순찰을 강화했다.", "n": 1, "d": ["즐비하다", "쏠쏠하다", "광활하다"]}, {"w": "흉악하다", "p": "(형용사)", "cat": "adj", "m": "харгис хэрцгий, аймшигтай", "k": "성질이 거칠고 사납다", "s": "그 사건의 범인은 매우 흉악한 인물이었다.", "n": 2, "d": ["즐비하다", "쏠쏠하다", "광활하다"]}, {"w": "흉악하다", "p": "(형용사)", "cat": "adj", "m": "харгис хэрцгий, аймшигтай", "k": "성질이 거칠고 사납다", "s": "흉악한 표정의 인물이 골목에서 나타났다.", "n": 3, "d": ["즐비하다", "쏠쏠하다", "광활하다"]}, {"w": "선착순", "p": "(명사)", "cat": "noun", "m": "ирсэн дарааллаар (эхэлж ирсэн)", "k": "먼저 온 순서", "s": "행사 기념품은 선착순으로 나눠 드립니다.", "n": 1, "d": ["한양도성", "도보", "열풍"]}, {"w": "선착순", "p": "(명사)", "cat": "noun", "m": "ирсэн дарааллаар (эхэлж ирсэн)", "k": "먼저 온 순서", "s": "인기 강좌라 선착순 마감되는 경우가 많다.", "n": 2, "d": ["한양도성", "도보", "열풍"]}, {"w": "선착순", "p": "(명사)", "cat": "noun", "m": "ирсэн дарааллаар (эхэлж ирсэн)", "k": "먼저 온 순서", "s": "선착순 백 명에게 할인 혜택을 제공한다.", "n": 3, "d": ["한양도성", "도보", "열풍"]}, {"w": "헤매다", "p": "(동사)", "cat": "verb", "m": "тэнэх, төөрөх, замаа алдах", "k": "길을 찾지 못하고 돌아다니다", "s": "낯선 도시에서 길을 헤매다 겨우 호텔을 찾았다.", "n": 1, "d": ["악용되다", "조성하다", "차별화되다"]}, {"w": "헤매다", "p": "(동사)", "cat": "verb", "m": "тэнэх, төөрөх, замаа алдах", "k": "길을 찾지 못하고 돌아다니다", "s": "답을 찾지 못해 한참을 헤매고 있었다.", "n": 2, "d": ["악용되다", "조성하다", "차별화되다"]}, {"w": "헤매다", "p": "(동사)", "cat": "verb", "m": "тэнэх, төөрөх, замаа алдах", "k": "길을 찾지 못하고 돌아다니다", "s": "안개 속에서 방향을 잃고 헤매고 말았다.", "n": 3, "d": ["악용되다", "조성하다", "차별화되다"]}, {"w": "군데", "p": "(명사)", "cat": "noun", "m": "газар, хэсэг (тоолох нэгж)", "k": "곳을 세는 단위", "s": "여행하면서 여러 군데를 둘러보았다.", "n": 1, "d": ["열풍", "탐방로", "백미"]}, {"w": "군데", "p": "(명사)", "cat": "noun", "m": "газар, хэсэг (тоолох нэгж)", "k": "곳을 세는 단위", "s": "옷에 구멍이 몇 군데 나 있었다.", "n": 2, "d": ["열풍", "탐방로", "백미"]}, {"w": "군데", "p": "(명사)", "cat": "noun", "m": "газар, хэсэг (тоолох нэгж)", "k": "곳을 세는 단위", "s": "한 군데도 빠짐없이 꼼꼼히 살펴보았다.", "n": 3, "d": ["열풍", "탐방로", "백미"]}, {"w": "가시밭길을 가다", "p": "(관용구)", "cat": "verb", "m": "өргөст замаар явах, зовлонт амьдрах", "k": "어렵고 험난한 길을 가다", "s": "사업 초기에는 가시밭길을 가는 듯한 고생을 했다.", "n": 1, "d": ["차별화되다", "삼박자를 고루 갖추다", "깃들다"]}, {"w": "가시밭길을 가다", "p": "(관용구)", "cat": "verb", "m": "өргөст замаар явах, зовлонт амьдрах", "k": "어렵고 험난한 길을 가다", "s": "남들이 꺼리는 가시밭길을 가면서도 그는 포기하지 않았다.", "n": 2, "d": ["차별화되다", "삼박자를 고루 갖추다", "깃들다"]}, {"w": "가시밭길을 가다", "p": "(관용구)", "cat": "verb", "m": "өргөст замаар явах, зовлонт амьдрах", "k": "어렵고 험난한 길을 가다", "s": "성공하려면 때로는 가시밭길을 가야 한다.", "n": 3, "d": ["차별화되다", "삼박자를 고루 갖추다", "깃들다"]}, {"w": "고생문이 훤하다", "p": "(관용구)", "cat": "verb", "m": "ирээдүйд зовох нь илэрхий, хүнд цаг тодорхой", "k": "앞으로 고생할 일이 뻔하다", "s": "준비도 없이 시작했으니 고생문이 훤하다.", "n": 1, "d": ["삼박자를 고루 갖추다", "깃들다", "동원되다"]}, {"w": "고생문이 훤하다", "p": "(관용구)", "cat": "verb", "m": "ирээдүйд зовох нь илэрхий, хүнд цаг тодорхой", "k": "앞으로 고생할 일이 뻔하다", "s": "그런 무리한 계획으로는 고생문이 훤히 보인다.", "n": 2, "d": ["삼박자를 고루 갖추다", "깃들다", "동원되다"]}, {"w": "고생문이 훤하다", "p": "(관용구)", "cat": "verb", "m": "ирээдүйд зовох нь илэрхий, хүнд цаг тодорхой", "k": "앞으로 고생할 일이 뻔하다", "s": "빚을 내서 시작한 사업이라 고생문이 훤했다.", "n": 3, "d": ["삼박자를 고루 갖추다", "깃들다", "동원되다"]}, {"w": "눈칫밥을 먹다", "p": "(관용구)", "cat": "verb", "m": "бусдын нүүр царай харж амьдрах", "k": "남의 눈치를 보며 지내다", "s": "어린 시절 친척 집에서 눈칫밥을 먹으며 자랐다.", "n": 1, "d": ["깃들다", "동원되다", "감안하다"]}, {"w": "눈칫밥을 먹다", "p": "(관용구)", "cat": "verb", "m": "бусдын нүүр царай харж амьдрах", "k": "남의 눈치를 보며 지내다", "s": "회사에서 눈칫밥을 먹느니 차라리 그만두고 싶었다.", "n": 2, "d": ["깃들다", "동원되다", "감안하다"]}, {"w": "눈칫밥을 먹다", "p": "(관용구)", "cat": "verb", "m": "бусдын нүүр царай харж амьдрах", "k": "남의 눈치를 보며 지내다", "s": "더부살이하면서 눈칫밥을 먹는 설움을 겪었다.", "n": 3, "d": ["깃들다", "동원되다", "감안하다"]}, {"w": "산전수전을 다 겪다", "p": "(관용구)", "cat": "verb", "m": "бүх төрлийн зовлон бэрхшээл туулах", "k": "온갖 고생을 다 겪다", "s": "그는 산전수전을 다 겪은 노련한 사업가다.", "n": 1, "d": ["동원되다", "감안하다", "헐리다"]}, {"w": "산전수전을 다 겪다", "p": "(관용구)", "cat": "verb", "m": "бүх төрлийн зовлон бэрхшээл туулах", "k": "온갖 고생을 다 겪다", "s": "산전수전을 다 겪고 나니 웬만한 일에는 흔들리지 않는다.", "n": 2, "d": ["동원되다", "감안하다", "헐리다"]}, {"w": "산전수전을 다 겪다", "p": "(관용구)", "cat": "verb", "m": "бүх төрлийн зовлон бэрхшээл туулах", "k": "온갖 고생을 다 겪다", "s": "산전수전을 다 겪은 선배의 조언은 큰 도움이 되었다.", "n": 3, "d": ["동원되다", "감안하다", "헐리다"]}, {"w": "피땀을 흘리다", "p": "(관용구)", "cat": "verb", "m": "цус хөлсөө урсгах, шамдан зүтгэх", "k": "온갖 노력과 고생을 다하다", "s": "선수들은 우승을 위해 피땀을 흘리며 훈련했다.", "n": 1, "d": ["감안하다", "헐리다", "풍기다"]}, {"w": "피땀을 흘리다", "p": "(관용구)", "cat": "verb", "m": "цус хөлсөө урсгах, шамдан зүтгэх", "k": "온갖 노력과 고생을 다하다", "s": "피땀을 흘리며 모은 돈을 신중하게 투자했다.", "n": 2, "d": ["감안하다", "헐리다", "풍기다"]}, {"w": "피땀을 흘리다", "p": "(관용구)", "cat": "verb", "m": "цус хөлсөө урсгах, шамдан зүтгэх", "k": "온갖 노력과 고생을 다하다", "s": "피땀을 흘리며 노력한 끝에 마침내 성공을 거두었다.", "n": 3, "d": ["감안하다", "헐리다", "풍기다"]}, {"w": "문전성시", "p": "(명사)", "cat": "noun", "m": "үүдэн дээр зах зээл шиг хүн ихтэй, олон зочинтой", "k": "찾아오는 사람이 많아 문 앞이 시장 같음", "s": "맛집으로 소문이 나서 가게는 늘 문전성시를 이룬다.", "n": 1, "d": ["축성", "복원", "육교식"]}, {"w": "문전성시", "p": "(명사)", "cat": "noun", "m": "үүдэн дээр зах зээл шиг хүн ихтэй, олон зочинтой", "k": "찾아오는 사람이 많아 문 앞이 시장 같음", "s": "개업 첫날부터 손님이 몰려 문전성시였다.", "n": 2, "d": ["축성", "복원", "육교식"]}, {"w": "문전성시", "p": "(명사)", "cat": "noun", "m": "үүдэн дээр зах зээл шиг хүн ихтэй, олон зочинтой", "k": "찾아오는 사람이 많아 문 앞이 시장 같음", "s": "명의로 알려진 병원은 환자들로 문전성시다.", "n": 3, "d": ["축성", "복원", "육교식"]}, {"w": "방방곡곡", "p": "(명사)", "cat": "noun", "m": "газар бүр, өнцөг булан бүр", "k": "한 군데도 빠짐없는 모든 곳", "s": "그는 전국 방방곡곡을 여행하며 사진을 찍었다.", "n": 1, "d": ["복원", "육교식", "사시사철"]}, {"w": "방방곡곡", "p": "(명사)", "cat": "noun", "m": "газар бүр, өнцөг булан бүр", "k": "한 군데도 빠짐없는 모든 곳", "s": "좋은 소식이 방방곡곡으로 퍼져 나갔다.", "n": 2, "d": ["복원", "육교식", "사시사철"]}, {"w": "방방곡곡", "p": "(명사)", "cat": "noun", "m": "газар бүр, өнцөг булан бүр", "k": "한 군데도 빠짐없는 모든 곳", "s": "방방곡곡에서 모인 사람들이 한자리에 어울렸다.", "n": 3, "d": ["복원", "육교식", "사시사철"]}, {"w": "삼삼오오", "p": "(부사)", "cat": "adv", "m": "гурав тав, бүлэг бүлгээрээ", "k": "서너 명씩 무리 지어", "s": "사람들이 삼삼오오 모여 이야기를 나누고 있었다.", "n": 1, "d": ["풀풀", "켜켜이", "꼬불꼬불"]}, {"w": "삼삼오오", "p": "(부사)", "cat": "adv", "m": "гурав тав, бүлэг бүлгээрээ", "k": "서너 명씩 무리 지어", "s": "학생들이 삼삼오오 짝을 지어 교문을 나섰다.", "n": 2, "d": ["풀풀", "켜켜이", "꼬불꼬불"]}, {"w": "삼삼오오", "p": "(부사)", "cat": "adv", "m": "гурав тав, бүлэг бүлгээрээ", "k": "서너 명씩 무리 지어", "s": "공원에는 삼삼오오 산책하는 사람들이 보였다.", "n": 3, "d": ["풀풀", "켜켜이", "꼬불꼬불"]}, {"w": "유유자적", "p": "(명사)", "cat": "noun", "m": "тайван чөлөөтэй амьдрах, амар амгалан", "k": "여유롭게 마음 가는 대로 사는 것", "s": "그는 은퇴 후 시골에서 유유자적 살고 있다.", "n": 1, "d": ["사시사철", "완주", "축조"]}, {"w": "유유자적", "p": "(명사)", "cat": "noun", "m": "тайван чөлөөтэй амьдрах, амар амгалан", "k": "여유롭게 마음 가는 대로 사는 것", "s": "바쁜 일상을 떠나 유유자적한 시간을 보냈다.", "n": 2, "d": ["사시사철", "완주", "축조"]}, {"w": "유유자적", "p": "(명사)", "cat": "noun", "m": "тайван чөлөөтэй амьдрах, амар амгалан", "k": "여유롭게 마음 가는 대로 사는 것", "s": "자연 속에서 유유자적 지내는 삶을 꿈꾼다.", "n": 3, "d": ["사시사철", "완주", "축조"]}, {"w": "점입가경", "p": "(명사)", "cat": "noun", "m": "улам сонирхолтой/гайхалтай болох; (заримдаа) улам дор болох", "k": "갈수록 더 흥미롭거나 우스워짐", "s": "단풍이 짙어질수록 산의 경치가 점입가경이다.", "n": 1, "d": ["완주", "축조", "화순군"]}, {"w": "점입가경", "p": "(명사)", "cat": "noun", "m": "улам сонирхолтой/гайхалтай болох; (заримдаа) улам дор болох", "k": "갈수록 더 흥미롭거나 우스워짐", "s": "이야기가 진행될수록 내용이 점입가경으로 흥미로웠다.", "n": 2, "d": ["완주", "축조", "화순군"]}, {"w": "점입가경", "p": "(명사)", "cat": "noun", "m": "улам сонирхолтой/гайхалтай болох; (заримдаа) улам дор болох", "k": "갈수록 더 흥미롭거나 우스워짐", "s": "두 사람의 말다툼이 점입가경으로 치달았다.", "n": 3, "d": ["완주", "축조", "화순군"]}];
+
+const TOTAL=VOCAB.length;
+
+const STORAGE_KEY='ewha6-je3-status-v1';
+let status={};
+try{const raw=localStorage.getItem(STORAGE_KEY);if(raw)status=JSON.parse(raw)||{};}catch(e){status={};}
+function saveStatus(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify(status));}catch(e){}}
+let deck=[...VOCAB], fcIdx=0, fcFlipped=false;
+let fcSetFilter='all', fcSearchTerm='';
+let qDeck=[], qIdx=0, qScore=0, qAns=false;
+let fillDeck=[], fillIdx=0, fillCorrect=0, fillAns=false;
+let lFilt='all', lSearch='';
+
+function gst(w){return status[w]||'new';}
+function sst(w,s){status[w]=s;saveStatus();updStats();}
+function updStats(){
+  const kn=Object.values(status).filter(v=>v==='known').length;
+  const uk=Object.values(status).filter(v=>v==='unknown').length;
+  document.getElementById('s-kn').textContent=kn;
+  document.getElementById('s-uk').textContent=uk;
+  document.getElementById('s-pct').textContent=Math.round(kn/TOTAL*100)+'%';
+  const rev=kn+uk;
+  document.getElementById('prog-txt').textContent=rev+'/'+TOTAL;
+  document.getElementById('pfill').style.width=(rev/TOTAL*100)+'%';
+}
+function shuf(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+
+function goTab(t,el){
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on');
+  ['card','quiz','fill','list'].forEach(id=>document.getElementById('pg-'+id).classList.toggle('hidden',id!==t));
+  if(t==='quiz') startQ();
+  if(t==='fill') startFill();
+  if(t==='list') renderList();
+}
+
+function rebuildDeck(){
+  let base;
+  if(fcSetFilter==='s1') base=VOCAB.filter(v=>v.set===3);
+  else if(fcSetFilter==='s2') base=VOCAB.filter(v=>v.set===4);
+  else if(fcSetFilter==='uk') base=VOCAB.filter(v=>gst(v.word)==='unknown');
+  else base=[...VOCAB];
+  const t=fcSearchTerm;
+  if(t) base=base.filter(v=>v.word.toLowerCase().includes(t)||v.mongolian.toLowerCase().includes(t)||v.korean_def.toLowerCase().includes(t));
+  deck=base; fcIdx=0;
+  document.getElementById('fc-done').classList.remove('on');
+  showFC();
+}
+function setDeck(f,btn){
+  document.querySelectorAll('.fc-set').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  fcSetFilter=f;
+  rebuildDeck();
+}
+function fcSearch(v){
+  fcSearchTerm=v.toLowerCase().trim();
+  document.getElementById('fc-search-clear').classList.toggle('on',fcSearchTerm.length>0);
+  rebuildDeck();
+}
+function clearFcSearch(){
+  fcSearchTerm='';
+  document.getElementById('fc-search').value='';
+  document.getElementById('fc-search-clear').classList.remove('on');
+  rebuildDeck();
+}
+function showFC(){
+  document.getElementById('fc-done').classList.remove('on');
+  const emptyEl=document.getElementById('fc-empty');
+  const sceneEl=document.querySelector('.scene');
+  const btnsEl=document.getElementById('fc-btns');
+  const navEl=document.getElementById('fc-nav');
+  if(!deck.length){
+    emptyEl.style.display='flex'; sceneEl.style.display='none';
+    btnsEl.style.display='none'; navEl.style.display='none';
+    document.getElementById('fc-cnt').textContent='/ 0';
+    const inp=document.getElementById('fc-num-input');
+    if(inp){inp.value='';inp.max=0;}
+    const filt=document.querySelector('.fc-set.on');
+    if(fcSearchTerm){
+      document.getElementById('fc-empty-txt').textContent='"'+fcSearchTerm+'" хайлтад үг олдсонгүй';
+    } else if(filt&&filt.textContent==='Мэдэхгүй'){
+      document.getElementById('fc-empty-txt').textContent='Мэдэхгүй үг байхгүй байна. Карт дээр ✗ тэмдэглэнэ үү';
+    } else {
+      document.getElementById('fc-empty-txt').textContent='Үг олдсонгүй';
+    }
+    return;
+  }
+  emptyEl.style.display='none'; sceneEl.style.display='';
+  navEl.style.display='';
+  if(fcIdx>=deck.length){showFCDone();return;}
+  const d=deck[fcIdx];
+  fcFlipped=false;
+  document.getElementById('fc-card').classList.remove('flip');
+  document.getElementById('fc-w').textContent=d.word;
+  document.getElementById('fc-p').textContent=d.pos;
+  document.getElementById('bk-m').textContent=d.mongolian;
+  document.getElementById('bk-h').innerHTML=d.hanja.replace(/\n/g,'<br>');
+  document.getElementById('bk-k').textContent=d.korean_def;
+  const sentences = SENTS[d.word] || [d.example];
+  function escReg2(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function highlightWord(sent, word){
+    let targets = [word];
+    if(word.includes(' ')){
+      targets = word.split(' ').filter(p=>p.length>1);
+    }
+    let result = sent;
+    for(const w of targets){
+      let stem=w;
+      if(w.endsWith('하다')) stem=w.slice(0,-2);
+      else if(w.endsWith('되다')) stem=w.slice(0,-2);
+      else if(w.endsWith('이다')) stem=w.slice(0,-2);
+      else if(w.length>1 && w.endsWith('다')) stem=w.slice(0,-1);
+      const esc=escReg2(stem);
+      const reg=new RegExp(esc+'[가-힣]*','g');
+      if(reg.test(result)){
+        result=result.replace(new RegExp(esc+'[가-힣]*','g'), m=>`<span class="hl">${m}</span>`);
+        break;
+      }
+    }
+    return result;
+  }
+  const exHtml = sentences.map((s,i)=>
+    `<div class="ex-sent-item"><span class="ex-sent-num">${i+1}</span><span class="ex-sent-txt">${highlightWord(s, d.word)}</span></div>`
+  ).join('');
+  document.getElementById('bk-e').innerHTML=exHtml;
+  document.getElementById('fc-cnt').textContent='/ '+deck.length;
+  document.getElementById('fc-btns').style.display='none';
+  document.getElementById('fc-prev').disabled=fcIdx===0;
+  document.getElementById('fc-next').disabled=fcIdx===deck.length-1;
+  const inp=document.getElementById('fc-num-input');
+  if(inp){inp.value=fcIdx+1;inp.max=deck.length;}
+}
+function flipCard(){
+  fcFlipped=!fcFlipped;
+  document.getElementById('fc-card').classList.toggle('flip',fcFlipped);
+  if(fcFlipped) document.getElementById('fc-btns').style.display='flex';
+}
+function markFC(ok){sst(deck[fcIdx].word,ok?'known':'unknown');nextFC();}
+function nextFC(){if(fcIdx<deck.length-1){fcIdx++;showFC();}else showFCDone();}
+function prevFC(){if(fcIdx>0){fcIdx--;showFC();}}
+function shuffleFC(){deck=shuf(deck);fcIdx=0;showFC();}
+function jumpToCard(val){
+  const n=parseInt(val);
+  if(isNaN(n)||n<1||!deck.length) return;
+  fcIdx=Math.min(n,deck.length)-1;
+  document.getElementById('fc-card').classList.remove('flip');
+  fcFlipped=false;
+  document.getElementById('fc-btns').style.display='none';
+  showFC();
+}
+function showFCDone(){
+  const kn=Object.values(status).filter(v=>v==='known').length;
+  document.getElementById('fc-done-s').textContent=TOTAL+' үгнээс '+kn+' үгийг мэдэж байна ('+Math.round(kn/TOTAL*100)+'%). Мэдэхгүй үгсийг давтаарай!';
+  document.getElementById('fc-done').classList.add('on');
+}
+function restartFC(){
+  fcSetFilter='all'; fcSearchTerm='';
+  document.getElementById('fc-search').value='';
+  document.getElementById('fc-search-clear').classList.remove('on');
+  document.querySelectorAll('.fc-set').forEach(b=>b.classList.remove('on'));
+  document.querySelector('.fc-set').classList.add('on');
+  deck=[...VOCAB];fcIdx=0;
+  document.getElementById('fc-done').classList.remove('on');showFC();
+}
+
+function startQ(){
+  qDeck=shuf([...VOCAB]);qIdx=0;qScore=0;qAns=false;
+  document.getElementById('q-done').classList.remove('on');
+  document.getElementById('qbox').style.display='';
+  document.getElementById('q-opts').style.display='';
+  showQ();
+}
+function showQ(){
+  if(qIdx>=qDeck.length){
+    document.getElementById('qbox').style.display='none';
+    document.getElementById('q-opts').style.display='none';
+    document.getElementById('q-next').classList.remove('on');
+    document.getElementById('q-expl').classList.remove('on');
+    document.getElementById('q-done-s').textContent=qDeck.length+'개 중 '+qScore+'개 정답! ('+Math.round(qScore/qDeck.length*100)+'%) '+(qScore>=qDeck.length*.8?'🌟 훌륭해요!':qScore>=qDeck.length*.6?'👍 잘했어요!':'💪 더 연습해봐요!');
+    document.getElementById('q-done').classList.add('on');
+    return;
+  }
+  qAns=false;
+  document.getElementById('qpf').style.width=(qIdx/qDeck.length*100)+'%';
+  const c=qDeck[qIdx];
+  document.getElementById('q-w').textContent=c.word;
+  document.getElementById('q-p').textContent=c.pos;
+  document.getElementById('q-expl').classList.remove('on');
+  document.getElementById('q-next').classList.remove('on');
+  const pool=shuf(VOCAB.filter(v=>v.word!==c.word)).slice(0,3);
+  const opts=shuf([...pool,c]);
+  document.getElementById('q-opts').innerHTML=opts.map(o=>`<button class="qopt" onclick="ansQ('${encodeURIComponent(o.word)}','${encodeURIComponent(c.word)}',this)">${o.mongolian}</button>`).join('');
+}
+function ansQ(cho64,cor64,el){
+  if(qAns)return; qAns=true;
+  const cho=decodeURIComponent(cho64), cor=decodeURIComponent(cor64);
+  document.querySelectorAll('.qopt').forEach(b=>b.disabled=true);
+  if(cho===cor){el.classList.add('ok');qScore++;sst(cor,'known');}
+  else{el.classList.add('no');sst(cor,'unknown');document.querySelectorAll('.qopt').forEach(b=>{if(b.textContent.trim()===VOCAB.find(v=>v.word===cor).mongolian)b.classList.add('ok');});}
+  const d=VOCAB.find(v=>v.word===cor);
+  document.getElementById('q-expl').innerHTML='<b>'+d.word+'</b> '+d.pos+' — '+d.korean_def+'<br><i>'+d.example+'</i>';
+  document.getElementById('q-expl').classList.add('on');
+  document.getElementById('q-next').classList.add('on');
+}
+function qNext(){qIdx++;showQ();}
+
+function startFill(){
+  fillDeck=shuf([...FILL_RAW]).slice(0,30);
+  fillIdx=0;fillCorrect=0;fillAns=false;
+  document.getElementById('fill-done').classList.remove('on');
+  document.getElementById('fill-q').style.display='';
+  document.getElementById('fill-restart').classList.remove('on');
+  showFill();
+}
+function showFill(){
+  if(fillIdx>=fillDeck.length){
+    document.getElementById('fill-q').style.display='none';
+    document.getElementById('fill-restart').classList.add('on');
+    document.getElementById('fill-done-s').textContent=fillDeck.length+'개 문제 중 '+fillCorrect+'개 정답! ('+Math.round(fillCorrect/fillDeck.length*100)+'%) '+(fillCorrect>=fillDeck.length*.8?'🌟 훌륭해요!':fillCorrect>=fillDeck.length*.6?'👍 잘했어요!':'💪 더 연습하세요!');
+    document.getElementById('fill-done').classList.add('on');
+    return;
+  }
+  fillAns=false;
+  const item=fillDeck[fillIdx];
+  document.getElementById('fill-ptxt').textContent=(fillIdx+1)+' / '+fillDeck.length;
+  document.getElementById('fill-sc').textContent='✓ '+fillCorrect+' / '+fillIdx;
+  document.getElementById('fill-next').style.display='none';
+  document.getElementById('fill-hint').classList.remove('on');
+  const catLabel={'noun':'명사류','verb':'동사류','adj':'형용사류','adv':'부사류','det':'관형사류'}[item.cat]||item.cat;
+  document.getElementById('fill-meta').innerHTML='<span class="fill-pos">'+item.p+'</span><span class="fill-cat-badge">'+catLabel+' 중에서</span><span class="fill-num">'+item.n+'/3번째</span>';
+  const sent=item.s;
+  function escReg(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');}
+  function findAndBlank(word,sentence){
+    let stem=word;
+    if(word.endsWith('하다')) stem=word.slice(0,-2);
+    else if(word.endsWith('되다')) stem=word.slice(0,-2);
+    else if(word.endsWith('이다')) stem=word.slice(0,-2);
+    else if(word.endsWith('다')) stem=word.slice(0,-1);
+    const escStem=escReg(stem);
+    const reg=new RegExp(escStem+'[가-힣]*');
+    const m=sentence.match(reg);
+    if(m&&m[0].length>=stem.length&&m[0].length<=word.length+8){
+      return {form:m[0],display:sentence.replace(reg,'<span class="blank" id="bl">______</span>')};
+    }
+    const bi=sentence.indexOf(word);
+    if(bi>=0){
+      let ei=bi+word.length;
+      while(ei<sentence.length&&/[가-힣]/.test(sentence[ei])&&ei-bi<word.length+6) ei++;
+      return {form:sentence.slice(bi,ei),display:sentence.slice(0,bi)+'<span class="blank" id="bl">______</span>'+sentence.slice(ei)};
+    }
+    return {form:word,display:'<span class="blank" id="bl">______</span> — '+sentence};
+  }
+  const {form:foundForm,display:displaySent}=findAndBlank(item.w,sent);
+  document.getElementById('fill-q').dataset.form=foundForm;
+  document.getElementById('fill-sent').innerHTML=displaySent;
+  document.getElementById('fill-hint').innerHTML='💡 뜻: <b>'+item.k+'</b><br>🇲🇳 '+item.m;
+  const opts=shuf([item.w,...item.d.slice(0,3)]);
+  document.getElementById('fill-ch').innerHTML=opts.map(o=>`<button class="fill-ch" onclick="ansFill('${encodeURIComponent(o)}','${encodeURIComponent(item.w)}',this)">${o}</button>`).join('');
+}
+function ansFill(cho64,cor64,el){
+  if(fillAns)return; fillAns=true;
+  const cho=decodeURIComponent(cho64), cor=decodeURIComponent(cor64);
+  document.querySelectorAll('.fill-ch').forEach(b=>b.disabled=true);
+  const bl=document.getElementById('bl');
+  const actualForm=document.getElementById('fill-q').dataset.form||cor;
+  if(cho===cor){el.classList.add('ok');fillCorrect++;sst(cor,'known');}
+  else{el.classList.add('no');sst(cor,'unknown');document.querySelectorAll('.fill-ch').forEach(b=>{if(b.textContent===cor)b.classList.add('ok');});}
+  if(bl){bl.textContent=actualForm;bl.classList.add('rev');}
+  document.getElementById('fill-hint').classList.add('on');
+  document.getElementById('fill-next').style.display='block';
+}
+function showHint(){document.getElementById('fill-hint').classList.add('on');}
+function nextFill(){fillIdx++;showFill();}
+
+function onSrch(v){lSearch=v.toLowerCase().trim();renderList();}
+function listFilt(f,btn){
+  lFilt=f;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('on'));
+  if(btn)btn.classList.add('on');
+  renderList();
+}
+function renderList(){
+  let items=VOCAB;
+  if(lFilt==='known') items=items.filter(v=>gst(v.word)==='known');
+  else if(lFilt==='unknown') items=items.filter(v=>gst(v.word)==='unknown');
+  else if(lFilt==='new') items=items.filter(v=>gst(v.word)==='new');
+  else if(lFilt==='s1') items=items.filter(v=>v.set===3);
+  else if(lFilt==='s2') items=items.filter(v=>v.set===4);
+  if(lSearch) items=items.filter(v=>v.word.toLowerCase().includes(lSearch)||v.mongolian.toLowerCase().includes(lSearch)||v.korean_def.toLowerCase().includes(lSearch));
+  document.getElementById('wlist').innerHTML=items.map(d=>{
+    const s=gst(d.word);
+    const cls=s==='known'?'known':s==='unknown'?'unknown':'';
+    const icon=s==='known'?'✓':s==='unknown'?'✗':'';
+    const ws=SENTS[d.word]||[];
+    const exHtml=ws.map((sent,i)=>`<div class="ex-item"><div class="ex-num">${i+1}번째 예문</div><div class="ex-sent">${sent}</div></div>`).join('');
+    const safeId='wi_'+d.word.replace(/[^a-zA-Z0-9가-힣]/g,'_');
+    return `<div class="wi ${cls}" id="${safeId}">
+      <div class="wi-head" onclick="toggleWI('${safeId}')">
+        <div class="wi-wc"><div class="wi-word">${d.word}</div><div class="wi-pos">${d.pos}</div></div>
+        <div class="wi-ic"><div class="wi-mong">${d.mongolian}</div><div class="wi-kdef">${d.korean_def}</div></div>
+        <div class="wi-st ${cls}" onclick="event.stopPropagation();cycleWI('${encodeURIComponent(d.word)}',this)">${icon}</div>
+      </div>
+      <div class="wi-body">
+        <div class="wi-hanja">📖 ${d.hanja.replace(/\n/g,'<br>')}</div>
+        <div class="ex-list">${exHtml}</div>
+      </div>
+    </div>`;
+  }).join('')||'<div style="text-align:center;padding:2rem;color:var(--muted)">Тохирох үг олдсонгүй</div>';
+}
+function toggleWI(id){
+  const wi=document.getElementById(id);
+  const isOpen=wi.classList.contains('open');
+  document.querySelectorAll('.wi.open').forEach(w=>w.classList.remove('open'));
+  if(!isOpen) wi.classList.add('open');
+}
+function cycleWI(w64,iconEl){
+  const w=decodeURIComponent(w64);
+  const s=gst(w), next=s==='new'?'known':s==='known'?'unknown':'new';
+  sst(w,next);
+  const cls=next==='known'?'known':next==='unknown'?'unknown':'';
+  iconEl.className='wi-st '+(cls||'');
+  iconEl.textContent=next==='known'?'✓':next==='unknown'?'✗':'';
+  const wi=iconEl.closest('.wi');
+  wi.className='wi '+(cls||'');
+}
+
+function resetProgress(){
+  if(!confirm('Бүх тэмдэглэгээ (мэдэх / мэдэхгүй) устах болно. Үргэлжлүүлэх үү?')) return;
+  status={};saveStatus();updStats();renderList();
+  if(fcSetFilter==='uk') rebuildDeck();
+}
+
+showFC();
+updStats();
+
+// ---- PWA: service worker + install prompt ----
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('service-worker.js').catch(()=>{});});
+}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{
+  e.preventDefault();deferredPrompt=e;
+  const b=document.getElementById('installBtn');if(b)b.style.display='inline-flex';
+});
+function doInstall(){
+  if(!deferredPrompt)return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(()=>{deferredPrompt=null;const b=document.getElementById('installBtn');if(b)b.style.display='none';});
+}
+window.addEventListener('appinstalled',()=>{const b=document.getElementById('installBtn');if(b)b.style.display='none';});</script>
+</body>
+</html>
